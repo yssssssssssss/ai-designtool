@@ -1,0 +1,129 @@
+# 品牌与营销设计部 · 字体规范 · AI Schema
+# bundle_part_of: design.md
+# 来源:Relay 节点 6:18 章节抽取(v0.5.1 从 behaviors.md 拆出)
+# 状态:草稿,字阶梯度 / 字重组合 / 价格缩放规则 / 行高规则已落,donts 待设计师补
+# 关联:spec.md(视觉规范) / variants.md(变体维度) / behaviors.md(交互文字)
+
+component: typography
+scope: brand-and-marketing / campaign-system
+schema_version: "0.1"
+
+# ---- 字族 ----
+families:
+  - id: pingfang_sc
+    name_zh: PingFang SC
+    role: 系统字体实现
+    usage: 前端渲染文本内容
+    platforms: [ios, web]
+    fallback: 系统默认中文字体
+  - id: fzlt_hei
+    name_zh: 方正兰亭黑简体
+    role: 视觉切图配置
+    usage: 以图片形式交付的文本内容
+    exclude: 特殊艺术字体
+  - id: jd_langzheng_1_0
+    name_zh: 京东朗正体 1.0
+    role: 品牌字体
+    usage: 品牌 logo 设计等场景
+  - id: jd_langzheng_2_0
+    name_zh: 京东朗正 2.0
+    role: 品牌字体
+    usage: 需要品牌识别露出,又有文字密集排布的场景
+  - id: jd_zhenghei_v23
+    name_zh: 京东正黑 V2.3
+    role: 数字字体
+    usage: 价格 / 倒计时 / 数字金额
+
+# ---- 字阶梯度 ----
+sizes_pingfang_sc:
+  # PingFang SC 10 阶字阶梯度
+  # 字号: { size, line_height, letter_spacing, default_weight, alt_weights, usage_tag }
+  # ⚠️ Relay 原稿同时存在 Semibold/500 与 Medium/500 标注,如实复刻,默认字重按 default_weight 字段为准
+  - { size: 54, line_height: 54, letter_spacing: 24, default_weight: semibold_500, alt_weights: [medium_500, regular_400], usage: page_title_primary }
+  - { size: 51, line_height: 51, letter_spacing: 21, default_weight: semibold_500, alt_weights: [medium_500, regular_400], usage: page_title_secondary }
+  - { size: 48, line_height: 48, letter_spacing: 21, default_weight: semibold_500, alt_weights: [medium_500, regular_400], usage: module_title_primary }
+  - { size: 45, line_height: 45, letter_spacing: 18, default_weight: semibold_500, alt_weights: [medium_500, regular_400], usage: module_title_secondary }
+  - { size: 42, line_height: 42, letter_spacing: 18, default_weight: semibold_500, alt_weights: [medium_500, regular_400], usage: main_content_primary }
+  - { size: 39, line_height: 39, letter_spacing: 15, default_weight: semibold_500, alt_weights: [medium_500, regular_400], usage: main_content_secondary }
+  - { size: 36, line_height: 36, letter_spacing: 15, default_weight: regular_400, alt_weights: [medium_500], usage: aux_content_primary }
+  - { size: 33, line_height: 33, letter_spacing: 11, default_weight: regular_400, alt_weights: [medium_500], usage: aux_content_secondary }
+  - { size: 30, line_height: 30, letter_spacing: 10, default_weight: regular_400, alt_weights: [medium_500], usage: label_detail_primary }
+  - { size: 27, line_height: 27, letter_spacing: 9, default_weight: regular_400, alt_weights: [medium_500], usage: label_detail_secondary }
+
+sizes_jd_zhenghei_price:
+  # 京东正黑 V2.3 价格字阶 5 阶
+  # 字号格式:{integer_size}_{fraction_size} 或单值;fraction_size = integer_size × 0.75 缩放
+  - { integer_size: 69, fraction_size: 66, weight: bold_700, semantic: benefit_promo, usage: 权益优惠 — 优惠券券面 / 活动主价格 / 营销利益点 }
+  - { integer_size: 60, fraction_size: 54, weight: bold_700, semantic: main_price, usage: 主价格 — 商品现价 / 优惠券券面 }
+  - { integer_size: 48, fraction_size: 45, weight: bold_700, semantic: main_price_secondary, usage: 主价格 — 次级字号 }
+  - { integer_size: 42, fraction_size: null, weight: bold_700, semantic: main_price_dense, usage: 主价格(高密度场景)— 入口模块商卡 }
+  - { integer_size: 36, fraction_size: 33, weight: regular_400, semantic: aux_price, usage: 辅助价格 — 单行卡片内容密度 ≥3,商品原价 / 划线价 / 市场价 }
+
+sizes_jd_zhenghei_countdown:
+  # 京东正黑 V2.3 倒计时
+  - { type: hour_minute_second, example: "24:59:59", monospace: true, note: 调整字体等宽确保时间变化时版面稳定 }
+  - { type: minute_second, example: "59:59", monospace: true, note: 同上 }
+
+# ---- 价格符号缩放规则 ----
+price_symbol_scaling:
+  symbols: [¥羊角符号, 角分]
+  scale_factor: 0.75   # 按整数价格的 0.75 倍比例缩放
+  min_size_px: 30      # 最低不小于 30PX
+  consistency_rule: 同一列表结构中相同语义的价格样式应保持统一
+  density_rule: 空间充足或信息密度低时使用较大字号;空间受限或信息密度较高时使用次级字号
+
+# ---- 行高规则 ----
+line_height_rules:
+  single_line:
+    formula: line_height = font_size
+    note: 单行文本推荐使用字体行高
+  multi_line:
+    formula: line_height = font_size × 1.5
+    odd_adjustment: -3   # 遇奇数 −3
+    note: 多行文本推荐使用字体 × 1.5 倍行高,遇奇数 −3
+  scope: 通天塔场景(其他场景按本原则换算)
+
+# ---- 字号弹性调整 ----
+size_step_adjustment:
+  step_px: 3
+  rule: 如列举字阶不可满足诉求,以 3PX 阶梯调整;关注字段内显示字数,选择文字适合大小
+
+# ---- 应用场景标签(usage tags 索引) ----
+usage_tags:
+  page_title_primary: 导航标题、页面标题、弹层标题
+  module_title_primary: 楼层或卡片标题
+  main_content_primary: 会场名称、商品标题、多 tab 导航
+  aux_content_primary: 广告资源利益点、商品保障服务信息、描述信息
+  label_detail_primary: 标签、角标、状态标识、说明文本
+  benefit_promo: 权益优惠 — 视觉重点
+  main_price: 主价格 — 购买决策核心
+  main_price_dense: 主价格(高密度)— 入口模块商卡
+  aux_price: 辅助价格 — 划线价 / 市场价
+  countdown_h_m_s: 倒计时 时分秒
+  countdown_m_s: 倒计时 分秒
+  brand_logo: 品牌 logo 设计场景(京东朗正体 1.0)
+  brand_dense_text: 品牌识别露出 + 文字密集场景(京东朗正 2.0)
+  cutout_text: 切图文字(方正兰亭黑简体)
+
+# ---- 多端适配 ----
+platform_mapping:
+  ios: pingfang_sc
+  android: 系统默认中文字体
+  harmonyos: HarmonyOS Sans
+  web: pingfang_sc → 系统默认无衬线
+  cutout: fzlt_hei
+  brand_fonts:
+    delivery: 京东版权中心 https://sucai.jd.com/font/
+
+# ---- Donts ----
+donts:
+  # TODO: 设计师补。Relay 原稿 `dont_rule` bucket 无 explicit 命中,需手填
+  - TODO
+
+# ---- 来源 ----
+source:
+  relay_file_id: "2059875217240489986"
+  relay_node_id: "6:18"
+  relay_url: https://relay.jd.com/file/design?id=2059875217240489986&page_id=0:2&node_id=6:18
+  doc_self_id: "JD APP 15.0 GUIDELINE / Campaign-System"
+  owner_team: "设计与用研 - 品牌营销与营销设计部"

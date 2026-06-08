@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PLUS与新品频道设计部 · 结构说明</title>
+  <style>
+    :root {
+      --bg: oklch(0.145 0.018 32);
+      --bg-panel: oklch(0.19 0.018 32);
+      --ink: oklch(0.94 0.018 78);
+      --ink-strong: oklch(0.985 0.01 78);
+      --muted: oklch(0.72 0.018 76);
+      --quiet: oklch(0.57 0.018 76);
+      --line: oklch(0.94 0.018 78 / 0.16);
+      --line-soft: oklch(0.94 0.018 78 / 0.08);
+      --accent: oklch(0.64 0.23 31);
+      --accent-soft: oklch(0.64 0.23 31 / 0.16);
+      --green: oklch(0.74 0.16 154);
+      --green-soft: oklch(0.74 0.16 154 / 0.14);
+      --gold: oklch(0.82 0.13 82);
+      --gold-soft: oklch(0.82 0.13 82 / 0.13);
+      --blue: oklch(0.75 0.12 246);
+      --blue-soft: oklch(0.75 0.12 246 / 0.13);
+      --surface: oklch(0.98 0.012 78 / 0.035);
+      --surface-strong: oklch(0.98 0.012 78 / 0.07);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background:
+        linear-gradient(125deg, oklch(0.18 0.03 31), transparent 38%),
+        linear-gradient(315deg, oklch(0.2 0.03 246), transparent 42%),
+        var(--bg);
+      color: var(--ink);
+      font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+    }
+    .grid {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        linear-gradient(var(--line-soft) 1px, transparent 1px),
+        linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+      background-size: 40px 40px; opacity: 0.32;
+    }
+    .glow {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background:
+        repeating-linear-gradient(112deg, transparent 0 86px, oklch(0.94 0.018 78 / 0.032) 86px 87px),
+        linear-gradient(180deg, transparent 0%, oklch(0.09 0.018 32 / 0.5) 100%);
+    }
+    .page {
+      position: relative; z-index: 1;
+      max-width: 1240px; margin: 0 auto;
+      padding: clamp(24px, 4vw, 64px);
+    }
+    header {
+      min-height: min(640px, 78vh);
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(320px, 0.88fr);
+      gap: clamp(28px, 5vw, 72px);
+      align-content: center;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: clamp(34px, 6vw, 74px);
+    }
+    .hero-copy { min-width: 0; }
+    .hero-visual {
+      margin: 0;
+      position: relative;
+      min-height: clamp(320px, 42vw, 560px);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--bg-panel);
+      box-shadow: 0 32px 90px oklch(0.08 0.018 32 / 0.38);
+      isolation: isolate;
+    }
+    .hero-visual::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(90deg, var(--bg) 0%, transparent 38%),
+        linear-gradient(180deg, transparent 0%, oklch(0.08 0.018 32 / 0.44) 100%);
+      pointer-events: none;
+    }
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      min-height: inherit;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+      filter: saturate(1.04) contrast(1.04);
+      transform: scale(1.02);
+    }
+    .eyebrow {
+      font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    h1 {
+      margin: 10px 0 0;
+      font-size: clamp(42px, 8vw, 104px);
+      line-height: 0.98; letter-spacing: 0;
+      text-wrap: pretty; max-width: 12ch;
+    }
+    .accent { color: var(--accent); }
+    .subtitle {
+      margin-top: 14px;
+      color: oklch(0.86 0.018 78);
+      font-size: clamp(15px, 1.8vw, 22px);
+      max-width: 58ch; text-wrap: pretty;
+    }
+    .head-meta {
+      margin-top: 22px; color: var(--muted); font-size: 13px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .section { margin-top: clamp(42px, 6vw, 84px); }
+    .tag {
+      color: var(--accent); font-size: 12px;
+      letter-spacing: 0.06em; text-transform: none;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    h2 { margin: 8px 0 14px; font-size: clamp(26px, 3.4vw, 48px); line-height: 1.12; }
+    .desc { margin: 0; color: oklch(0.82 0.018 78); max-width: 72ch; }
+    .panel {
+      margin-top: 18px; border: 1px solid var(--line);
+      border-radius: var(--radius); background: var(--bg-panel); padding: clamp(14px, 2vw, 24px);
+      box-shadow: 0 24px 70px oklch(0.08 0.018 32 / 0.28);
+    }
+    .tree {
+      margin: 0; white-space: pre; overflow: auto;
+      color: oklch(0.9 0.035 246); font-size: 13px; line-height: 1.9;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .w-grid {
+      margin-top: 18px; display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .w-card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      padding: clamp(14px, 1.8vw, 22px); min-height: 164px;
+    }
+    .w-card:first-child {
+      grid-column: span 2;
+      background: linear-gradient(135deg, var(--accent-soft), var(--surface));
+    }
+    .w-card:nth-child(4) {
+      grid-row: span 2;
+      background: linear-gradient(180deg, var(--green-soft), var(--surface));
+    }
+    .w-card .label {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px; letter-spacing: 0.12em;
+      color: var(--accent); text-transform: uppercase;
+    }
+    .w-card .label .dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
+    }
+    .w-card h3 { margin: 10px 0 7px; font-size: clamp(17px, 1.6vw, 24px); line-height: 1.2; }
+    .w-card p { margin: 0; color: oklch(0.82 0.018 78); font-size: 14px; }
+    .w-card.gold .label, .w-card.gold .label .dot { color: var(--gold); background: transparent; }
+    .w-card.gold .label .dot { background: var(--gold); }
+    .w-card.blue .label, .w-card.blue .label .dot { color: var(--blue); background: transparent; }
+    .w-card.blue .label .dot { background: var(--blue); }
+    .w-card.green .label, .w-card.green .label .dot { color: var(--green); background: transparent; }
+    .w-card.green .label .dot { background: var(--green); }
+    .gloss {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: minmax(190px, 0.75fr) 1fr 1fr;
+      gap: 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg-panel);
+    }
+    .gloss .row {
+      display: contents;
+    }
+    .gloss .cell {
+      padding: 13px 16px;
+      border-bottom: 1px dashed var(--line-soft);
+      font-size: 14px;
+      vertical-align: top;
+    }
+    .gloss .row:last-child .cell { border-bottom: none; }
+    .gloss .head {
+      background: var(--accent-soft);
+      color: oklch(0.91 0.045 31);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--line);
+    }
+    .gloss .name {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--ink-strong);
+      background: oklch(0.98 0.012 78 / 0.025);
+    }
+    .gloss .why { color: oklch(0.86 0.018 78); }
+    .gloss .role { color: oklch(0.74 0.018 78); }
+    .scope-grid {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+    }
+    .scope {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface-strong);
+      padding: clamp(14px, 1.8vw, 20px);
+    }
+    .scope:nth-child(1) { background: linear-gradient(180deg, var(--accent-soft), var(--surface-strong)); }
+    .scope:nth-child(2) { background: linear-gradient(180deg, var(--gold-soft), var(--surface-strong)); }
+    .scope:nth-child(3) { background: linear-gradient(180deg, var(--blue-soft), var(--surface-strong)); }
+    .scope b { display: block; margin-bottom: 10px; font-size: 16px; color: var(--ink-strong); }
+    .scope ul { margin: 0; padding-left: 18px; color: oklch(0.82 0.018 78); font-size: 14px; }
+    .quote {
+      margin-top: 16px; border-radius: 14px;
+      border: 1px solid var(--line);
+      background: linear-gradient(135deg, var(--accent-soft), var(--surface-strong));
+      padding: clamp(18px, 3vw, 30px); font-size: clamp(18px, 2vw, 26px);
+      line-height: 1.55;
+    }
+    @media (max-width: 940px) {
+      header {
+        min-height: auto;
+        padding-top: 24px;
+        grid-template-columns: 1fr;
+      }
+      .hero-visual {
+        min-height: 260px;
+        max-height: 360px;
+        order: -1;
+      }
+      .w-grid, .scope-grid { grid-template-columns: 1fr; }
+      .w-card:first-child, .w-card:nth-child(4) { grid-column: auto; grid-row: auto; }
+      .gloss { grid-template-columns: 1fr; }
+      .gloss .head:nth-child(2), .gloss .head:nth-child(3) { display: none; }
+      .gloss .cell { border-bottom: none; }
+      .gloss .name { border-top: 1px solid var(--line); }
+      .tree { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grid"></div>
+  <div class="glow"></div>
+
+  <main class="page">
+    <header>
+      <div class="hero-copy">
+        <div class="eyebrow">PLUS &amp; NEW CHANNEL · 部门规范结构说明</div>
+        <h1>这套子目录<span class="accent">为何如此设计</span>，一次讲清</h1>
+        <p class="subtitle">用 5W1H 把“为什么做、做给谁、什么时候做、做在哪里、做什么、怎么做”讲一遍，并对每个目录枝杈做名词解释，让不熟悉细节的同事也能快速看懂。</p>
+        <div class="head-meta">版本：V16 ｜ 范围：PLUS与新品频道设计部 ｜ 当前沉淀：23 个 Markdown 规范文件</div>
+      </div>
+      <figure class="hero-visual" aria-label="部门规范知识结构的氛围图">
+        <img src="structure-briefing-hero.png" alt="抽象的部门 Wiki 结构图，包含文件层级、连接节点和发光网格" />
+      </figure>
+    </header>
+
+    <section class="section">
+      <div class="tag">SECTION 01 · 5W1H</div>
+      <h2>为什么用这个框架建子目录</h2>
+      <p class="desc">单写文档容易散，缺乏一致路径会导致沟通成本高、规则不一致、回写不可控。这套结构是为了让“一份规范”同时满足管理可追、协作可控、执行可复用三件事。</p>
+
+      <div class="w-grid">
+        <article class="w-card">
+          <span class="label"><span class="dot"></span>WHY · 为什么做</span>
+          <h3>把分散经验变成可复用资产</h3>
+          <p>过去规范分散在文档、群聊、个人脑里，每次新需求都要重新解释。统一目录后，规则可被人和工具稳定调用，避免重复劳动。</p>
+        </article>
+
+        <article class="w-card gold">
+          <span class="label"><span class="dot"></span>WHO · 做给谁</span>
+          <h3>三类使用者一套入口</h3>
+          <p>1) 管理者按目录看部门资产；2) 设计师/产品按业务域协作；3) AI/工具按索引读取规则。同一份文件被三类角色复用。</p>
+        </article>
+
+        <article class="w-card blue">
+          <span class="label"><span class="dot"></span>WHEN · 什么时候做</span>
+          <h3>每次有新需求或新页面时</h3>
+          <p>需求进入时先匹配业务域；新增页面时落到 pages 层；规范变更时同步索引；不必专门停下来“维护文档”。</p>
+        </article>
+
+        <article class="w-card green">
+          <span class="label"><span class="dot"></span>WHERE · 做在哪里</span>
+          <h3>组织大 Wiki 的部门位置</h3>
+          <p>放在 product-architecture 下的部门子域，与平台基础规范（foundations / horizontal）解耦：基础规则只引用，业务知识本地维护。</p>
+        </article>
+
+        <article class="w-card">
+          <span class="label"><span class="dot"></span>WHAT · 做什么</span>
+          <h3>共享层 + 能力层 + 三业务域</h3>
+          <p>共享层管共性规则，能力层管生成与审核动作，业务域管页面与场景路由，三层分工，不交叉、不重复。</p>
+        </article>
+
+        <article class="w-card gold">
+          <span class="label"><span class="dot"></span>HOW · 怎么做</span>
+          <h3>四件套 + components + pages</h3>
+          <p>每个业务域统一为 README / domain / spec-index / scene-to-layout-map 四件套，外加 components（域内组件）和 pages（页面实例），形成稳定可复用的范式。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="tag">SECTION 02</div>
+      <h2>当前目录结构</h2>
+      <div class="panel">
+<pre class="tree">plus-and-new-channel/
+├── README.md                    部门总入口
+├── governance.md                治理规则
+├── _shared/                     跨业务共享规则与组件
+│   ├── tokens-binding.md        语义到平台 token 的绑定
+│   ├── frame-channel.md         频道页通用骨架
+│   ├── frame-list.md            列表/榜单页通用骨架
+│   ├── ai-rules.md              AI 读取/生成/回写规则
+│   └── components/              共享组件基类（如 modal）
+├── _skills/                     部门级 AI 能力
+│   ├── generate-page/           生成页面规范包
+│   ├── generate-floor/          生成楼层结构
+│   ├── generate-feeds/          生成商品流/信息流
+│   ├── audit-spec/              规范一致性审核
+│   └── audit-design/            设计稿一致性审核
+├── new-products/                新品业务域
+│   ├── README / domain / spec-index / scene-to-layout-map
+│   ├── components/              新品域内复用组件
+│   └── pages/                   页面实例：main-channel / novelty-market / trial / super-star / gift-new
+├── plus-membership/             PLUS 会员业务域
+│   ├── README / domain / spec-index / scene-to-layout-map
+│   ├── components/
+│   └── pages/                   页面实例：plus-home / plus-life-service / plus-benefits
+└── ranking/                     榜单业务域
+    ├── README / domain / spec-index / scene-to-layout-map / _frame.md
+    ├── components/
+    └── pages/                   页面实例：jd-gold-list / ranking-channel / ranking-matrix / jd-real-list</pre>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="tag">SECTION 03 · 名词解释</div>
+      <h2>每个枝杈在做什么、为什么必要</h2>
+
+      <div class="gloss">
+        <div class="cell head">目录 / 文件</div>
+        <div class="cell head">这是什么</div>
+        <div class="cell head">为什么必要</div>
+
+        <div class="row">
+          <div class="cell name">README.md</div>
+          <div class="cell why">部门总入口，列出目录导航与建设优先级。</div>
+          <div class="cell role">让任何人进入第一眼就知道“去哪找什么”。</div>
+        </div>
+        <div class="row">
+          <div class="cell name">governance.md</div>
+          <div class="cell why">治理规则：变更流程、命名约束、冲突裁决。</div>
+          <div class="cell role">保证多人协作时不打架，规则升级有迹可循。</div>
+        </div>
+        <div class="row">
+          <div class="cell name">_shared/</div>
+          <div class="cell why">跨业务共用的规则集合（token 绑定、骨架、AI 规则、共享组件）。</div>
+          <div class="cell role">公共规则只放一处，避免每个业务各写一套。</div>
+        </div>
+        <div class="row">
+          <div class="cell name">_shared/tokens-binding.md</div>
+          <div class="cell why">将业务语义（如“会员价签”）绑定到平台 token。</div>
+          <div class="cell role">视觉一致性的来源；token 变更只改一处即可生效。</div>
+        </div>
+        <div class="row">
+          <div class="cell name">_shared/frame-channel.md / frame-list.md</div>
+          <div class="cell why">频道页与列表/榜单页的标准结构骨架。</div>
+          <div class="cell role">同类页面复用同一骨架，降低搭建与评审成本。</div>
+        </div>
+        <div class="row">
+          <div class="cell name">_shared/ai-rules.md</div>
+          <div class="cell why">AI 调用规则：读取顺序、生成顺序、回写边界。</div>
+          <div class="cell role">让 AI 不乱改、不越权、不重复定义平台规则。</div>
+        </div>
+        <div class="row">
+          <div class="cell name">_skills/</div>
+          <div class="cell why">部门级 AI 能力集合（生成与审核动作）。</div>
+          <div class="cell role">把“怎么生成、怎么审核”集中管理，减少个人经验依赖。</div>
+        </div>
+        <div class="row">
+          <div class="cell name">new-products / plus-membership / ranking</div>
+          <div class="cell why">三大业务域，分别承载新品、PLUS 会员、榜单的规范。</div>
+          <div class="cell role">让职责清晰：每个业务有自己的边界、入口和页面。</div>
+        </div>
+        <div class="row">
+          <div class="cell name">domain.md</div>
+          <div class="cell why">业务定义：业务目标、用户、场景与边界。</div>
+          <div class="cell role">避免跨业务串写，明确“这个域到底管什么”。</div>
+        </div>
+        <div class="row">
+          <div class="cell name">spec-index.md</div>
+          <div class="cell why">规范索引：先读什么、后读什么、各文件分别负责什么。</div>
+          <div class="cell role">让人和 AI 沿同一路径取数，回写更稳定。</div>
+        </div>
+        <div class="row">
+          <div class="cell name">scene-to-layout-map.md</div>
+          <div class="cell why">业务场景到页面布局的映射表。</div>
+          <div class="cell role">需求一来就能直接落到“哪个布局/哪种结构”。</div>
+        </div>
+        <div class="row">
+          <div class="cell name">_frame.md（域级母版）</div>
+          <div class="cell why">业务域内多页面共享的页面母版。</div>
+          <div class="cell role">同域多页面只描述差异，不重复定义结构。</div>
+        </div>
+        <div class="row">
+          <div class="cell name">components/（域内）</div>
+          <div class="cell why">仅在该业务域内复用的组件（如榜单商卡、新品楼层）。</div>
+          <div class="cell role">业务专属组件本地化，不污染共享层。</div>
+        </div>
+        <div class="row">
+          <div class="cell name">pages/</div>
+          <div class="cell why">页面实例层，每个页面包含 README / design / visual / interaction / ai-schema 等文件。</div>
+          <div class="cell role">真正的“页面规范主体”，回写动作主要发生在这里。</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="tag">SECTION 04 · 业务域速览</div>
+      <h2>三大业务域分别管什么</h2>
+      <div class="scope-grid">
+        <article class="scope">
+          <b>new-products（新品业务域）</b>
+          <ul>
+            <li>main-channel：新品主频道</li>
+            <li>novelty-market：新奇集市</li>
+            <li>trial：试用领取</li>
+            <li>super-star：超级明星</li>
+            <li>gift-new：送礼新品</li>
+          </ul>
+        </article>
+        <article class="scope">
+          <b>plus-membership（PLUS 会员业务域）</b>
+          <ul>
+            <li>plus-home：PLUS 首页</li>
+            <li>plus-life-service：PLUS 生活服务</li>
+            <li>plus-benefits：PLUS 权益页</li>
+          </ul>
+        </article>
+        <article class="scope">
+          <b>ranking（榜单业务域）</b>
+          <ul>
+            <li>jd-gold-list：京东金榜</li>
+            <li>ranking-channel：榜单频道</li>
+            <li>ranking-matrix：榜单矩阵页</li>
+            <li>jd-real-list：京东真榜</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="tag">SECTION 05 · 大 WIKI 关系</div>
+      <h2>它和组织大 Wiki 的关系</h2>
+      <div class="scope-grid">
+        <article class="scope">
+          <b>不是另起炉灶</b>
+          <ul>
+            <li>本目录位于 product-architecture zone</li>
+            <li>只沉淀部门业务知识</li>
+            <li>基础 token 和公共组件继续引用上游规范</li>
+          </ul>
+        </article>
+        <article class="scope">
+          <b>是组织知识的业务入口</b>
+          <ul>
+            <li>PLUS、新品、榜单在这里形成部门真相源</li>
+            <li>业务边界、场景路由、页面实例都可追踪</li>
+            <li>新人和跨团队协作者能按目录快速进入</li>
+          </ul>
+        </article>
+        <article class="scope">
+          <b>也是 AI 执行入口</b>
+          <ul>
+            <li>spec-index 规定读取顺序</li>
+            <li>ai-rules 规定回写边界</li>
+            <li>pages 层承接后续生成、审核和反写</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="tag">SECTION 06 · 一句话总结</div>
+      <h2>这次到底做了什么</h2>
+      <p class="quote">把 PLUS 与新品频道部门的设计经验，按“共享规则 / 部门能力 / 三大业务域”三层重新组织，使规范可被团队、新人和工具沿同一条路径稳定调用；它不是多写文档，而是把部门知识接进组织大 Wiki，并从“每次重做”变成“持续复用”。</p>
+    </section>
+  </main>
+</body>
+</html>

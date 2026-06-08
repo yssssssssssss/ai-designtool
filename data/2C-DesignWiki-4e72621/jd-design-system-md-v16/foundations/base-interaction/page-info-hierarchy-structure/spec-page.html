@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>页面信息层级和结构规范 · Page Information Hierarchy &amp; Structure Spec — JD APP V16.0</title>
+<meta name="component-slug" content="page-info-hierarchy-structure">
+<meta name="component-version" content="0.1">
+<meta name="component-level" content="page">
+<style>
+  :root {
+    --c-text: #171a26;
+    --c-text-2: #3d414d;
+    --c-text-3: #828794;
+    --c-line: #00000014;
+    --c-bg: #ffffff;
+    --c-bg-sunken: #f5f6fa;
+    --c-brand: #ff0f23;
+    --c-success: #2aa32a;
+    --c-success-bg: #ebfbeb;
+    --c-danger: #ff0f23;
+    --c-danger-bg: #fff0f4;
+    --c-warning: #b26b00;
+    --c-warning-bg: #fff9e0;
+    --c-info: #0073ff;
+    --c-info-bg: #e5f5ff;
+    --c-mask: rgba(0, 0, 0, 0.7);
+    --c-code-bg: #f5f6fa;
+    --r-base: 6px;
+    --r-detail: 8px;
+    --r-xl: 12px;
+    --r-xxl: 16px;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--c-bg-sunken);
+    color: var(--c-text);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  .doc {
+    max-width: 880px; margin: 40px auto;
+    background: var(--c-bg); padding: 64px 72px;
+    border-radius: var(--r-xl); box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  }
+  h1 { font-size: 32px; font-weight: 600; margin: 0 0 8px; line-height: 1.3; }
+  h1 + .meta { color: var(--c-text-3); font-size: 13px; margin-bottom: 40px; line-height: 1.8; }
+  h1 + .meta code { font-size: 12px; }
+  h2 {
+    font-size: 24px; font-weight: 600; margin: 56px 0 16px;
+    padding-bottom: 8px; border-bottom: 1px solid var(--c-line);
+  }
+  h2 .num {
+    display: inline-block; width: 32px; height: 32px; line-height: 32px;
+    background: var(--c-brand); color: #fff; border-radius: var(--r-base);
+    text-align: center; font-size: 16px; margin-right: 12px; vertical-align: middle;
+  }
+  h3 { font-size: 18px; font-weight: 600; margin: 32px 0 12px; color: var(--c-text); }
+  h4 { font-size: 15px; font-weight: 600; margin: 20px 0 8px; color: var(--c-text-2); }
+  p { margin: 12px 0; color: var(--c-text-2); }
+  strong { color: var(--c-text); font-weight: 600; }
+  code {
+    font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+    font-size: 13px; background: var(--c-code-bg); padding: 2px 6px;
+    border-radius: 4px; color: var(--c-brand);
+  }
+  blockquote {
+    margin: 16px 0; padding: 12px 20px; background: var(--c-info-bg);
+    border-left: 3px solid var(--c-info); border-radius: 0 var(--r-base) var(--r-base) 0;
+    color: var(--c-text-2);
+  }
+  blockquote p { margin: 4px 0; }
+  blockquote.warn { background: var(--c-warning-bg); border-left-color: var(--c-warning); }
+  blockquote.danger { background: var(--c-danger-bg); border-left-color: var(--c-danger); }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+  th, td { border: 1px solid var(--c-line); padding: 10px 14px; text-align: left; vertical-align: top; }
+  th { background: var(--c-bg-sunken); font-weight: 600; color: var(--c-text); }
+  td code { font-size: 12px; }
+  ul, ol { padding-left: 24px; color: var(--c-text-2); }
+  li { margin: 6px 0; }
+  .stage {
+    background: var(--c-bg-sunken); border-radius: var(--r-base);
+    border: 1px dashed var(--c-line); margin: 12px 0; padding: 32px 24px;
+    text-align: left; min-height: 120px;
+  }
+  .stage + .stage-label { color: var(--c-text-3); font-size: 12px; text-align: center; margin-top: -4px; margin-bottom: 12px; }
+  .stage img { display: block; max-width: 100%; height: auto; cursor: zoom-in; }
+  .stage--image { background: transparent; border: none; padding: 0; min-height: auto; margin: 16px 0 4px; }
+  .case { margin: 20px 0; padding: 20px 24px; border-radius: var(--r-base); border: 1px solid var(--c-line); }
+  .case.good { background: var(--c-success-bg); border-color: var(--c-success); }
+  .case.bad { background: var(--c-danger-bg); border-color: var(--c-danger); }
+  .case h4 { margin-top: 0; display: flex; align-items: center; gap: 8px; }
+  .case .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; color: #fff; }
+  .case.good .badge { background: var(--c-success); }
+  .case.bad .badge { background: var(--c-danger); }
+  .color-swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin: 16px 0; }
+  .color-swatch { display: flex; align-items: center; gap: 12px; padding: 12px; background: var(--c-bg); border: 1px solid var(--c-line); border-radius: var(--r-base); }
+  .color-swatch__chip { width: 40px; height: 40px; border-radius: 6px; flex-shrink: 0; border: 1px solid var(--c-line); }
+  .color-swatch__meta { flex: 1; min-width: 0; }
+  .color-swatch__name { font-size: 13px; font-weight: 600; color: var(--c-text); }
+  .color-swatch__hex { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--c-text-3); }
+  a { color: var(--c-info); text-decoration: none; border-bottom: 1px solid transparent; }
+  a:hover { border-bottom-color: var(--c-info); }
+  hr { border: none; border-top: 1px solid var(--c-line); margin: 40px 0; }
+  .toc { background: var(--c-bg-sunken); padding: 20px 28px; border-radius: var(--r-base); margin-bottom: 40px; }
+  .toc h3 { margin: 0 0 8px; font-size: 14px; color: var(--c-text-3); font-weight: 500; }
+  .toc ol { margin: 0; padding-left: 20px; }
+  .toc li { margin: 4px 0; }
+  .toc a { color: var(--c-text-2); border: none; }
+  .toc a:hover { color: var(--c-brand); }
+  .specimg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 16px 0; }
+  .specimg { background: var(--c-bg); border: 1px solid var(--c-line); border-radius: var(--r-base); overflow: hidden; }
+  .specimg img { display: block; width: 100%; height: auto; cursor: zoom-in; background: #eef0f4; }
+  .specimg__cap { padding: 8px 12px; font-size: 12px; color: var(--c-text-3); border-top: 1px solid var(--c-line); }
+  .pill { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; font-weight:600; }
+  .pill.req { background: var(--c-danger-bg); color: var(--c-danger); }
+  .pill.opt { background: var(--c-bg-sunken); color: var(--c-text-3); }
+  @media print {
+    body { background: #fff; }
+    .doc { box-shadow: none; margin: 0; padding: 24px 32px; max-width: none; border-radius: 0; }
+    h2 { page-break-after: avoid; }
+    .case, table, .stage, .specimg { page-break-inside: avoid; }
+  }
+  @media (max-width: 720px) {
+    .doc { margin: 0; padding: 32px 20px; border-radius: 0; }
+    h1 { font-size: 24px; }
+    h2 { font-size: 20px; }
+    table { font-size: 12px; }
+    th, td { padding: 8px 10px; }
+  }
+  .title-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; border-bottom: 2px solid var(--c-text); padding-bottom: 16px; margin-bottom: 8px; }
+  .title-row h1 { border-bottom: none; padding-bottom: 0; margin: 0; flex: 1 1 auto; }
+  .view-tabs { display: inline-flex; align-items: center; gap: 4px; padding: 4px; background: var(--c-bg-sunken); border-radius: var(--r-base); flex-shrink: 0; }
+  .view-tab { background: transparent; border: none; padding: 6px 14px; font-family: inherit; font-size: 12px; font-weight: 500; color: var(--c-text-2); cursor: pointer; border-radius: 4px; transition: all 150ms; line-height: 1.4; }
+  .view-tab:hover { color: var(--c-text); }
+  .view-tab.is-active { background: var(--c-bg); color: var(--c-text); box-shadow: 0 1px 3px rgba(0,0,0,0.06); font-weight: 600; }
+  body.mode-basic .pro-only { display: none !important; }
+  body.mode-pro .basic-only { display: none !important; }
+  body:not(.mode-basic):not(.mode-pro) .pro-only,
+  body:not(.mode-basic):not(.mode-pro) .basic-only { display: none; }
+  body.mode-all .pro-only, body.mode-all .basic-only { display: block !important; }
+  .basic-only.summary { margin: 16px 0; padding: 12px 20px; background: var(--c-info-bg); border-left: 3px solid var(--c-info); border-radius: 0 var(--r-base) var(--r-base) 0; color: var(--c-text-2); font-size: 14px; }
+  .basic-only.summary strong { color: var(--c-text); }
+  .top-bar { position: sticky; top: 0; z-index: 100; display: flex; align-items: center; gap: 16px; padding: 0 24px; background: rgba(255, 255, 255, 0.78); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04); flex-wrap: wrap; }
+  .top-bar__brand { padding: 14px 0; margin-right: 12px; font-size: 13px; font-weight: 600; color: var(--c-text); text-decoration: none; letter-spacing: 0.02em; }
+  .top-bar__brand small { color: var(--c-text-3); font-weight: 500; margin-left: 6px; }
+  .top-bar__nav { display: flex; align-items: stretch; gap: 4px; flex-wrap: wrap; }
+  .top-bar__nav-link { padding: 14px 14px 12px; font-size: 13px; color: var(--c-text-2); text-decoration: none; font-weight: 500; line-height: 1.4; white-space: nowrap; transition: color 150ms; }
+  .top-bar__nav-link:hover { color: var(--c-text); }
+  .top-bar__nav-link.is-current { color: var(--c-text); font-weight: 600; }
+  .top-bar__spacer { flex: 1; }
+  .copy-toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%); background: var(--c-text); color: #fff; padding: 9px 18px; border-radius: var(--r-base); font-size: 13px; opacity: 0; pointer-events: none; transition: opacity 180ms; z-index: 300; }
+  .copy-toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="copy-toast" id="copy-toast" role="status" aria-live="polite"></div>
+
+<div class="top-bar">
+  <a href="../" class="top-bar__brand">JD Design Wiki <small>· V16</small></a>
+  <nav class="top-bar__nav" aria-label="5 大分区导航">
+    <a href="#" class="top-bar__nav-link ">📚 Design 知识</a>
+    <a href="#" class="top-bar__nav-link ">🎨 Design 基础</a>
+    <a href="#" class="top-bar__nav-link ">🤖 AI 机制</a>
+    <a href="#" class="top-bar__nav-link ">🏗 产品架构</a>
+    <a href="#" class="top-bar__nav-link is-current">🚀 横向专项</a>
+  </nav>
+  <span class="top-bar__spacer"></span>
+</div>
+
+<div class="doc">
+
+<div class="title-row">
+  <h1>页面信息层级和结构规范 · Page Information Hierarchy &amp; Structure Spec</h1>
+  <div class="view-tabs" role="tablist" aria-label="视图切换">
+    <button class="view-tab is-active" role="tab" data-view="basic" aria-selected="true">常规版</button>
+    <button class="view-tab" role="tab" data-view="pro" aria-selected="false">专业版</button>
+  </div>
+</div>
+<div class="meta">
+  适用范围:京东 APP 全部页面的结构搭建与信息层级组织 · 设计与用研部-黄流导购设计部<br>
+  样式来源:Relay V16.0 GUIDELINE 节点 <code>1340:4290</code> · Token 版本:<code>tokens.json 未接入(以实际 hex 为准)</code><br>
+  关联 Foundation:<code>TabBar</code> <code>NavBar</code> <code>悬浮图标</code> <code>状态栏</code>
+</div>
+
+<div class="toc">
+  <h3>目录</h3>
+  <ol>
+    <li><a href="#sec-1-definition">组件定义</a></li>
+    <li><a href="#sec-2-behavior">行为准则</a></li>
+    <li><a href="#sec-3-attributes">通用框架规范</a></li>
+    <li><a href="#sec-4-scenarios">核心页面框架规范</a></li>
+  </ol>
+</div>
+
+<h2 id="sec-1-definition"><span class="num">1</span>组件定义</h2>
+
+<div class="basic-only summary">
+  <strong>一句话:</strong>本规范统一约定京东 APP 内所有页面的「信息层级 + 结构框架」——页面由哪些层级构成、各层级的归属与高度、以及在不同页面类型下如何组合。
+</div>
+
+<p>针对京东 APP 内的<strong>全部页面结构</strong>进行梳理设定，保证一致的页面布局和信息结构，方便用户快速理解、适应页面内容。</p>
+
+<h3>边界（与相邻组件的关系）</h3>
+<ul>
+  <li><strong>不是</strong>单个组件规范，而是<strong>页面级框架规范</strong>：约定页面由哪些层级构成、各层级归属与高度、不同页面类型下的组合方式。</li>
+  <li><strong>向下引用</strong>通用组件：顶栏（NavBar）、底部导航（TabBar）、悬浮图标、状态栏等元素的详细组件规范在各自文档，本规范只约定其在框架中的<strong>位置 / 层级 / 必选性</strong>。</li>
+  <li><strong>向上服务</strong>核心页面：内容浏览型 / 个人中心型 / 效率型三大页面框架，是本规范在具体业务页面的落地。</li>
+</ul>
+
+<h3>规范范围</h3>
+<table>
+  <thead><tr><th>部分</th><th>内容</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Part.1 通用框架规范</strong></td><td>页面基础框架 / 通用组件 / 页面加载 / 头部换肤 / 友好性设计</td></tr>
+    <tr><td><strong>Part.2 核心页面框架规范</strong></td><td>内容浏览型页面结构 / 效率型页面结构 / 个人中心型页面结构</td></tr>
+  </tbody>
+</table>
+
+<h3>结构总览（页面基础框架 5 层级）</h3>
+<table>
+  <thead><tr><th>#</th><th>层级</th><th>必选性</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>状态栏</td><td><span class="pill req">必有</span></td><td>iOS 系统状态栏，高度按机型适配（示意 44DP）</td></tr>
+    <tr><td>2</td><td>顶部导航栏</td><td><span class="pill req">必有</span></td><td>提供与当前页面相关的信息与操作指示</td></tr>
+    <tr><td>3</td><td>核心内容</td><td><span class="pill req">必有</span></td><td>页面主体浏览 / 操作区域</td></tr>
+    <tr><td>4</td><td>底部导航</td><td><span class="pill opt">可选</span></td><td>对 APP 内容及功能整体划分，高度固定 52，按机型适配安全区</td></tr>
+    <tr><td>5</td><td>悬浮挂件</td><td><span class="pill opt">可选</span></td><td>承载辅助性操作（返回顶部 / 活动入口 / 客服 / 弹幕 / 足迹等）</td></tr>
+  </tbody>
+</table>
+
+<h2 id="sec-2-behavior"><span class="num">2</span>行为准则</h2>
+
+<div class="basic-only summary">
+  <strong>核心准则:</strong>① 信赖——一致的布局与导航；② 有效——清晰的层次组织信息。
+</div>
+
+<h3>设计准则</h3>
+<ul>
+  <li><strong>a. 信赖</strong>：保持一致的页面布局和导航模式，帮助用户快速适应操作并建立信任。</li>
+  <li><strong>b. 有效</strong>：使用明确的层次结构来组织信息，帮助用户快速找到所需内容。</li>
+</ul>
+
+<h2 id="sec-3-attributes"><span class="num">3</span>通用框架规范</h2>
+
+<div class="basic-only summary">
+  <strong>通用框架规范:</strong>页面基础框架（5 层级 + 系统栅格）、通用组件（顶栏 / 悬浮图标 / 底部导航）、页面加载、头部换肤的视觉与结构规格。
+</div>
+
+<h3>元素构成</h3>
+<ul>
+  <li>1. 状态栏 <span class="pill req">必有</span></li>
+  <li>2. 顶部导航栏 <span class="pill req">必有</span></li>
+  <li>3. 核心内容 <span class="pill req">必有</span></li>
+  <li>4. 底部导航 <span class="pill opt">可选</span></li>
+  <li>5. 悬浮挂件 <span class="pill opt">可选</span></li>
+</ul>
+<div class="stage stage--image"><img src="./assets/p04-content-page-structure.png" alt="页面基础框架结构示意 + 通栏内容布局 + 卡片布局"></div>
+<p class="stage-label">页面结构示意（导航栏 54 / 悬浮挂件 40·80 / 底部导航 52）· 通栏内容布局（边距 8）· 卡片布局（7/8）</p>
+
+<h3>系统框架（基础栅格，以 375×812DP 为例）</h3>
+<table>
+  <thead><tr><th>区域</th><th>数值</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td>顶部状态栏</td><td>44 DP</td><td>系统状态栏高度（示意，具体按机型适配）</td></tr>
+    <tr><td>屏幕左右安全距离</td><td>8 DP</td><td>红色区，仅可放置沉浸式氛围</td></tr>
+    <tr><td>起始指示器</td><td>34 DP</td><td>蓝色区，可放置浏览内容，<strong>禁放操作</strong></td></tr>
+    <tr><td>设计区域</td><td>余量</td><td>绿色区，核心内容承载区</td></tr>
+  </tbody>
+</table>
+<blockquote><p>原文：数值仅为示意，具体数值以视觉为准。</p></blockquote>
+
+<h3>A-1 顶栏（2 形态）</h3>
+<p>顶栏是必备的页面头部组件，由状态栏、导航栏构成，提供与当前页面相关的信息与操作指示。</p>
+<div class="specimg-grid">
+  <div class="specimg"><img src="./assets/p03-normal-topbar.png" alt="常规顶栏结构示意"><div class="specimg__cap"><strong>常规顶栏</strong> · 元素构成：状态栏（必有）+ 导航栏（必有）</div></div>
+  <div class="specimg"><img src="./assets/p02-immersive-topbar.png" alt="沉浸式顶栏结构示意"><div class="specimg__cap"><strong>沉浸式顶栏</strong> · 操作栏与页面头部内容融为一体，营造沉浸式氛围</div></div>
+</div>
+
+<h3>A-2 悬浮图标（2 形态）</h3>
+<p>承载页面的辅助性操作（返回顶部 / 活动入口 / 客服 / 弹幕 / 足迹等）。</p>
+<div class="specimg-grid">
+  <div class="specimg"><img src="./assets/p01-operation-float-icon.png" alt="运营型悬浮图标结构示意"><div class="specimg__cap"><strong>运营型</strong> · icon（必有）+ 关闭（必有）· Icon 热区 40×40 / 关闭 27×36 · 滑动隐藏 · 支持拖动 ✅</div></div>
+  <div class="specimg"><img src="./assets/p05-function-float-icon.png" alt="功能型悬浮图标结构示意"><div class="specimg__cap"><strong>功能型</strong> · icon（必有）· 热区 40×40 · 滑动常驻 · 不支持拖动 ❌</div></div>
+</div>
+
+<h3>A-3 底部导航（6 坑位形态）</h3>
+<p>位于 APP 底部，对 APP 内容及功能整体划分，方便快速切换。固定高度 52，系统安全区按机型适配。</p>
+<div class="stage stage--image"><img src="./assets/p06-bottom-nav-slots.png" alt="底部导航坑位形态：5/4/3/2 坑位 + 日常/运营灵动岛 + 大促灵动岛"></div>
+<p class="stage-label">图1：5 坑位 · 图2：4 坑位 · 图4：3 坑位 · 图5：2 坑位 · 图6：日常/运营灵动岛坑位 · 图7：大促灵动岛坑位（灵动岛 131×44）</p>
+
+<h3>B 页面加载（4 形态）</h3>
+<div class="specimg-grid">
+  <div class="specimg"><img src="./assets/p07-page-loading.png" alt="整页常规加载"><div class="specimg__cap"><strong>B-1 整页常规加载</strong> · 结构不固定、加载快</div></div>
+  <div class="specimg"><img src="./assets/p08-skeleton-loading.png" alt="骨架屏加载"><div class="specimg__cap"><strong>B-2 骨架屏加载</strong> · 布局固定、加载较慢</div></div>
+  <div class="specimg"><img src="./assets/p10-pull-refresh.png" alt="下拉刷新"><div class="specimg__cap"><strong>B-3 下拉刷新</strong> · 下拉触发内容加载</div></div>
+  <div class="specimg"><img src="./assets/p09-load-more.png" alt="上滑加载更多"><div class="specimg__cap"><strong>B-4 上滑加载更多</strong> · 上滑触发内容加载</div></div>
+</div>
+
+<h3>C 头部换肤（2 形态）</h3>
+<div class="specimg-grid">
+  <div class="specimg"><img src="./assets/p13-skin-extend.png" alt="头部换肤 - 延伸至内容区域"><div class="specimg__cap"><strong>C-1 顶栏（延伸内容区）</strong> · 固定高度，延伸至内容区域，向内容背景过渡</div></div>
+  <div class="specimg"><img src="./assets/p11-skin-topbar.png" alt="头部换肤 - 仅顶栏"><div class="specimg__cap"><strong>C-2 顶栏氛围皮肤</strong> · 二/三级页面头部运营氛围，仅顶栏换肤，底部淡渐变</div></div>
+</div>
+
+<h3>友好性设计</h3>
+<p>在保证常规版本体验的基础上，兼顾特殊使用场景与特殊群体需求，将暗黑模式、长辈版、大字版以及无障碍纳入设计考虑范畴。</p>
+<table>
+  <thead><tr><th>维度</th><th>说明</th><th>状态</th></tr></thead>
+  <tbody>
+    <tr><td>暗黑模式</td><td>低光环境下舒适购物，整体界面变深色/黑色，改善可视性</td><td>🔗 查看详情</td></tr>
+    <tr><td>大字版</td><td>按用户喜好对字号进行个性化设置，提高阅读效率</td><td>待更新</td></tr>
+    <tr><td>长辈版</td><td>面向银发人群，大字体 / 大图标 / 大按钮，操作便捷</td><td>🔗 查看详情</td></tr>
+    <tr><td>无障碍设计</td><td>确保产品/服务被所有人无障碍使用（视力障碍、肢体残疾等）</td><td>待更新</td></tr>
+  </tbody>
+</table>
+
+<h2 id="sec-4-scenarios"><span class="num">4</span>核心页面框架规范</h2>
+
+<div class="basic-only summary">
+  <strong>三大页面框架:</strong>内容浏览型（首页/逛/消息）、个人中心型（我京）、效率型（购物车，多一个「操作栏」必有层级）。
+</div>
+
+<p>核心页面框架按内容浏览类型分为 3 种：内容浏览型、效率型、个人中心型。</p>
+
+<table>
+  <thead><tr><th>页面型</th><th>适用</th><th>主要场景</th><th>必有层级</th></tr></thead>
+  <tbody>
+    <tr><td>内容浏览型</td><td>用户进行内容浏览</td><td>首页 / 逛 / 消息</td><td>状态栏 · 导航栏 · 核心内容 · 底部导航（悬浮 icon 可选）</td></tr>
+    <tr><td>个人中心型</td><td>用户信息查询 / 设置</td><td>我京</td><td>状态栏 · 导航栏 · 核心内容 · 底部导航（悬浮 icon 可选）</td></tr>
+    <tr><td>效率型</td><td>辅助完成明确目标任务、提升操作效率</td><td>购物车</td><td>状态栏 · 导航栏 · 核心内容 · <strong>操作栏</strong> · 底部导航</td></tr>
+  </tbody>
+</table>
+
+<h3>内容浏览型页面结构</h3>
+<p>主要场景：首页 / 逛 / 消息。元素构成：系统状态栏 · 导航栏 · 核心内容 · 底部导航（必有）+ 悬浮 icon（可选）。导航栏标注 11 / 22。</p>
+<div class="stage stage--image"><img src="./assets/p12-page-structure-detail.png" alt="内容浏览型 - 页面结构示意（含悬浮挂件 / 悬浮底导）"></div>
+<p class="stage-label">内容浏览型结构示意 · 含悬浮挂件、悬浮底导（52）· 导航栏标注 11 / 22</p>
+
+<h3>个人中心型页面结构</h3>
+<div class="stage stage--image"><img src="./assets/p14-efficiency-nav-detail.png" alt="个人中心型 / 导航栏结构示意"></div>
+<p class="stage-label">主要场景：我京 · 导航栏标注 16 / 17</p>
+
+<h3>效率型页面结构</h3>
+<div class="stage stage--image"><img src="./assets/p15-efficiency-page.png" alt="效率型页面结构"></div>
+<p class="stage-label">主要场景：购物车 · 导航栏 = 页面名称（≤5 字，居左）/ 配送地址 / 功能 icon（≤2 个）· 工具栏吸附底导上方，高度固定 52</p>
+
+<h3>✅ / ❌ 边界</h3>
+<div class="case good">
+  <h4><span class="badge">✅ 用</span></h4>
+  <ul>
+    <li>京东 APP 内<strong>所有页面</strong>的结构搭建与信息层级组织，确保跨页面布局与导航模式一致。</li>
+    <li>内容浏览型 / 个人中心型 / 效率型页面框架落地。</li>
+    <li>大促 / 活动期间的头部换肤与运营型悬浮入口布局。</li>
+    <li>按加载速度 / 布局固定度选择对应的页面加载形态。</li>
+  </ul>
+</div>
+<div class="case bad">
+  <h4><span class="badge">❌ 不用</span></h4>
+  <ul>
+    <li>单一组件的内部视觉规范（应查对应组件文档，本规范只约定其在框架中的位置 / 层级 / 必选性）。</li>
+    <li>在起始指示器区域（34DP）放置操作元素 —— 该区仅可放置浏览内容。</li>
+  </ul>
+</div>
+
+<h3>Donts</h3>
+<blockquote class="danger">
+  <p>❌ <strong>禁止</strong>在起始指示器区域（34DP）放置操作元素 —— 该区仅可放置浏览内容。</p>
+  <p>❌ 屏幕左右安全距离（8DP）内仅可放置沉浸式氛围，不放置核心操作。</p>
+  <p>❌ 功能型悬浮图标不支持拖动，不应实现拖拽交互。</p>
+</blockquote>
+
+<hr>
+
+<h3>引用</h3>
+<ul>
+  <li>Relay 源：<a href="https://relay.jd.com/file/design?id=2029484645871009793&amp;page_id=1340%3A3&amp;node_id=1340%3A4290">节点 1340:4290</a>（file_id 2029484645871009793 · page_id 1340:3）</li>
+  <li>来源 bundle：design.md / spec.md / variants.md / behaviors.md / CHANGELOG.md</li>
+  <li>引用通用组件：底部导航 TabBar · 顶部导航 NavBar · 悬浮图标 · 状态栏</li>
+</ul>
+
+<div style="margin-top:60px; padding-top:20px; border-top:1px solid var(--c-line); color:var(--c-text-3); font-size:12px; text-align:center;">
+  JD APP V16.0 Design System · 页面信息层级和结构规范 · 生成于 2026-06-04 · 样式 = Relay 节点 1340:4290
+</div>
+
+</div><!-- /.doc -->
+
+<script>
+(function () {
+  var STORAGE_KEY = 'spec-page-view-mode';
+  var body = document.body;
+  var tabs = document.querySelectorAll('.view-tab');
+  function setMode(mode) {
+    body.classList.remove('mode-basic', 'mode-pro');
+    body.classList.add('mode-' + mode);
+    tabs.forEach(function (t) {
+      var on = t.dataset.view === mode;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    try { localStorage.setItem(STORAGE_KEY, mode); } catch (e) {}
+  }
+  var initial = 'basic';
+  try { var saved = localStorage.getItem(STORAGE_KEY); if (saved === 'pro' || saved === 'basic') initial = saved; } catch (e) {}
+  setMode(initial);
+  tabs.forEach(function (t) { t.addEventListener('click', function () { setMode(t.dataset.view); }); });
+  document.querySelectorAll('.stage--image img, .specimg img').forEach(function (img) {
+    img.addEventListener('click', function () { window.open(img.src, '_blank', 'noopener'); });
+  });
+})();
+</script>
+
+</body>
+</html>

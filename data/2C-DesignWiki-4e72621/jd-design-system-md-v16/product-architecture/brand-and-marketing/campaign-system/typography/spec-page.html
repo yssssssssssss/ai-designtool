@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>品牌与营销设计部 · 字体规范 · Brand & Marketing · Typography Guideline 组件规范 — JD APP V16.0</title>
+<!-- v2.0 frontmatter / ai-schema meta(SEO + AI 探测) -->
+<meta name="component-slug" content="typography">
+<meta name="component-version" content="0.1">
+<meta name="component-level" content="page">
+<meta name="ai-schema-url" content="./ai-schema.yaml">
+<style>
+  :root {
+    --c-text: #171a26;
+    --c-text-2: #3d414d;
+    --c-text-3: #828794;
+    --c-line: #00000014;
+    --c-bg: #ffffff;
+    --c-bg-sunken: #f5f6fa;
+    --c-brand: #ff0f23;
+    --c-success: #2aa32a;
+    --c-success-bg: #ebfbeb;
+    --c-danger: #ff0f23;
+    --c-danger-bg: #fff0f4;
+    --c-warning: #b26b00;
+    --c-warning-bg: #fff9e0;
+    --c-info: #0073ff;
+    --c-info-bg: #e5f5ff;
+    --c-mask: rgba(0, 0, 0, 0.7);
+    --c-code-bg: #f5f6fa;
+    --r-base: 6px;
+    --r-detail: 8px;
+    --r-xl: 12px;
+    --r-xxl: 16px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--c-bg-sunken);
+    color: var(--c-text);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .doc {
+    max-width: 880px;
+    margin: 40px auto;
+    background: var(--c-bg);
+    padding: 64px 72px;
+    border-radius: var(--r-xl);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  }
+
+  h1 {
+    font-size: 32px;
+    font-weight: 600;
+    margin: 0 0 8px;
+    line-height: 1.3;
+  }
+  h1 + .meta {
+    color: var(--c-text-3);
+    font-size: 13px;
+    margin-bottom: 40px;
+    line-height: 1.8;
+  }
+  h1 + .meta code { font-size: 12px; }
+
+  h2 {
+    font-size: 24px;
+    font-weight: 600;
+    margin: 56px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--c-line);
+  }
+  h2 .num {
+    display: inline-block;
+    width: 32px;
+    height: 32px;
+    line-height: 32px;
+    background: var(--c-brand);
+    color: #fff;
+    border-radius: var(--r-base);
+    text-align: center;
+    font-size: 16px;
+    margin-right: 12px;
+    vertical-align: middle;
+  }
+
+  h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 32px 0 12px;
+    color: var(--c-text);
+  }
+
+  h4 {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 20px 0 8px;
+    color: var(--c-text-2);
+  }
+
+  p { margin: 12px 0; color: var(--c-text-2); }
+
+  strong { color: var(--c-text); font-weight: 600; }
+
+  code {
+    font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+    font-size: 13px;
+    background: var(--c-code-bg);
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: var(--c-brand);
+  }
+
+  pre {
+    background: #1a1a1a;
+    color: #e8e8e8;
+    padding: 20px 24px;
+    border-radius: var(--r-base);
+    overflow-x: auto;
+    font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 16px 0;
+  }
+  pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+
+  blockquote {
+    margin: 16px 0;
+    padding: 12px 20px;
+    background: var(--c-info-bg);
+    border-left: 3px solid var(--c-info);
+    border-radius: 0 var(--r-base) var(--r-base) 0;
+    color: var(--c-text-2);
+  }
+  blockquote p { margin: 4px 0; }
+  blockquote.warn {
+    background: var(--c-warning-bg);
+    border-left-color: var(--c-warning);
+  }
+  blockquote.danger {
+    background: var(--c-danger-bg);
+    border-left-color: var(--c-danger);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  th, td {
+    border: 1px solid var(--c-line);
+    padding: 10px 14px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--c-bg-sunken);
+    font-weight: 600;
+    color: var(--c-text);
+  }
+  td code { font-size: 12px; }
+
+  ul, ol { padding-left: 24px; color: var(--c-text-2); }
+  li { margin: 6px 0; }
+
+  /* Stage */
+  .stage {
+    background: var(--c-bg-sunken);
+    border-radius: var(--r-base);
+    border: 1px dashed var(--c-line);
+    margin: 12px 0;
+    padding: 32px 24px;
+    text-align: left;
+    min-height: 120px;
+  }
+  .stage.dark { background: #1a1a1a; color: #fff; }
+  .stage + .stage-label {
+    color: var(--c-text-3);
+    font-size: 12px;
+    text-align: center;
+    margin-top: -4px;
+    margin-bottom: 12px;
+  }
+  .stage img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    cursor: zoom-in;
+  }
+  .stage--image {
+    background: transparent;
+    border: none;
+    padding: 0;
+    min-height: auto;
+    margin-left: -48px;
+    margin-right: -48px;
+    margin-top: 16px;
+    margin-bottom: 4px;
+  }
+  @media (max-width: 720px) {
+    .stage--image { margin-left: -8px; margin-right: -8px; }
+  }
+
+  /* Case blocks */
+  .case {
+    margin: 20px 0;
+    padding: 20px 24px;
+    border-radius: var(--r-base);
+    border: 1px solid var(--c-line);
+  }
+  .case.good { background: var(--c-success-bg); border-color: var(--c-success); }
+  .case.bad { background: var(--c-danger-bg); border-color: var(--c-danger); }
+  .case h4 { margin-top: 0; display: flex; align-items: center; gap: 8px; }
+  .case .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+  }
+  .case.good .badge { background: var(--c-success); }
+  .case.bad .badge { background: var(--c-danger); }
+
+  /* 色彩 token swatch grid */
+  .color-swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .color-swatch {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: var(--c-bg);
+    border: 1px solid var(--c-line);
+    border-radius: var(--r-base);
+  }
+  .color-swatch__chip {
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    flex-shrink: 0;
+    border: 1px solid var(--c-line);
+  }
+  .color-swatch__meta { flex: 1; min-width: 0; }
+  .color-swatch__name { font-size: 13px; font-weight: 600; color: var(--c-text); }
+  .color-swatch__hex { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--c-text-3); }
+
+  /* 字阶 ladder */
+  .size-ladder {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 16px 0;
+  }
+  .size-ladder__row {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 8px 12px;
+    background: var(--c-bg);
+    border: 1px solid var(--c-line);
+    border-radius: var(--r-base);
+  }
+  .size-ladder__sample {
+    font-family: "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif;
+    color: var(--c-text);
+    line-height: 1;
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .size-ladder__meta {
+    font-family: "JetBrains Mono", "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    color: var(--c-text-3);
+    flex-shrink: 0;
+    text-align: right;
+    min-width: 220px;
+  }
+
+  /* 价格 demo */
+  .price-demo {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .price-demo__row {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    padding: 12px 16px;
+    background: var(--c-bg);
+    border: 1px solid var(--c-line);
+    border-radius: var(--r-base);
+  }
+  .price-demo__sample {
+    font-family: "DIN Alternate", "Helvetica Neue", "Arial Narrow", monospace;
+    font-weight: 700;
+    color: var(--c-text);
+    line-height: 1;
+    letter-spacing: -0.5px;
+    flex-shrink: 0;
+    min-width: 240px;
+  }
+  .price-demo__sample .symbol,
+  .price-demo__sample .frac {
+    font-size: 75%;
+    font-weight: inherit;
+    vertical-align: baseline;
+  }
+  .price-demo__meta {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    color: var(--c-text-3);
+  }
+  .price-demo__row.aux .price-demo__sample {
+    color: var(--c-text-3);
+    text-decoration: line-through;
+    font-weight: 400;
+  }
+
+  /* 倒计时 chip */
+  .countdown-demo {
+    display: flex;
+    gap: 24px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .countdown-demo__chip {
+    flex: 1 1 auto;
+    min-width: 200px;
+    padding: 20px 24px;
+    background: #1a1a1a;
+    border-radius: var(--r-base);
+    text-align: center;
+  }
+  .countdown-demo__digits {
+    font-family: "JetBrains Mono", "SF Mono", Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+    font-weight: 700;
+    font-size: 36px;
+    color: #ffd84d;
+    letter-spacing: 2px;
+    line-height: 1;
+  }
+  .countdown-demo__label {
+    color: rgba(255,255,255,0.6);
+    font-size: 12px;
+    margin-top: 8px;
+    font-family: "JetBrains Mono", monospace;
+  }
+
+  /* 行高对照 */
+  .line-height-demo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 16px 0;
+  }
+  @media (max-width: 720px) {
+    .line-height-demo { grid-template-columns: 1fr; }
+  }
+  .line-height-demo__cell {
+    padding: 16px;
+    background: var(--c-bg);
+    border: 1px solid var(--c-line);
+    border-radius: var(--r-base);
+  }
+  .line-height-demo__cell h4 { margin: 0 0 12px; }
+  .line-height-demo__sample {
+    background: var(--c-bg-sunken);
+    border: 1px dashed var(--c-line);
+    padding: 6px 10px;
+    font-family: "PingFang SC", system-ui, sans-serif;
+    color: var(--c-text);
+    border-radius: 4px;
+  }
+  .line-height-demo__sample--single { font-size: 28px; line-height: 28px; }
+  .line-height-demo__sample--multi { font-size: 28px; line-height: 42px; }
+  .line-height-demo__meta {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    color: var(--c-text-3);
+    margin-top: 8px;
+  }
+
+  /* Family card grid */
+  .family-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin: 16px 0;
+  }
+  .family-card {
+    padding: 18px 20px;
+    background: var(--c-bg);
+    border: 1px solid var(--c-line);
+    border-radius: var(--r-base);
+  }
+  .family-card__name {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--c-text);
+    margin-bottom: 6px;
+  }
+  .family-card__role {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    background: var(--c-info-bg);
+    color: var(--c-info);
+    border-radius: 4px;
+    margin-bottom: 10px;
+  }
+  .family-card__desc {
+    font-size: 13px;
+    color: var(--c-text-2);
+    line-height: 1.6;
+  }
+
+  a { color: var(--c-info); text-decoration: none; border-bottom: 1px solid transparent; }
+  a:hover { border-bottom-color: var(--c-info); }
+
+  hr { border: none; border-top: 1px solid var(--c-line); margin: 40px 0; }
+
+  .toc {
+    background: var(--c-bg-sunken);
+    padding: 20px 28px;
+    border-radius: var(--r-base);
+    margin-bottom: 40px;
+  }
+  .toc h3 { margin: 0 0 8px; font-size: 14px; color: var(--c-text-3); font-weight: 500; }
+  .toc ol { margin: 0; padding-left: 20px; }
+  .toc li { margin: 4px 0; }
+  .toc a { color: var(--c-text-2); border: none; }
+  .toc a:hover { color: var(--c-brand); }
+
+  @media print {
+    body { background: #fff; }
+    .doc { box-shadow: none; margin: 0; padding: 24px 32px; max-width: none; border-radius: 0; }
+    h2 { page-break-after: avoid; }
+    .case, table, pre, blockquote, .stage { page-break-inside: avoid; }
+    pre { background: #f5f6fa; color: #171a26; border: 1px solid var(--c-line); }
+  }
+
+  @media (max-width: 720px) {
+    .doc { margin: 0; padding: 32px 20px; border-radius: 0; }
+    h1 { font-size: 24px; }
+    h2 { font-size: 20px; }
+    table { font-size: 12px; }
+    th, td { padding: 8px 10px; }
+    .size-ladder__meta { min-width: 0; font-size: 11px; }
+  }
+
+  /* 视图切换(Pro / Basic) */
+  .title-row {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 24px; flex-wrap: wrap;
+    border-bottom: 2px solid var(--c-text);
+    padding-bottom: 16px;
+    margin-bottom: 8px;
+  }
+  .title-row h1 {
+    border-bottom: none;
+    padding-bottom: 0;
+    margin: 0;
+    flex: 1 1 auto;
+  }
+  .view-tabs {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 4px;
+    background: var(--c-bg-sunken);
+    border-radius: var(--r-base);
+    flex-shrink: 0;
+  }
+  .view-tab {
+    background: transparent; border: none;
+    padding: 6px 14px;
+    font-family: inherit; font-size: 12px; font-weight: 500;
+    color: var(--c-text-2);
+    cursor: pointer; border-radius: 4px;
+    transition: all 150ms;
+    line-height: 1.4;
+  }
+  .view-tab:hover { color: var(--c-text); }
+  .view-tab.is-active {
+    background: var(--c-bg);
+    color: var(--c-text);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    font-weight: 600;
+  }
+
+  body.mode-basic .pro-only { display: none !important; }
+  body.mode-pro .basic-only { display: none !important; }
+  body:not(.mode-basic):not(.mode-pro) .pro-only,
+  body:not(.mode-basic):not(.mode-pro) .basic-only {
+    display: none;
+  }
+  body.mode-all .pro-only,
+  body.mode-all .basic-only { display: block !important; }
+  .basic-only.summary {
+    margin: 16px 0;
+    padding: 12px 20px;
+    background: var(--c-info-bg);
+    border-left: 3px solid var(--c-info);
+    border-radius: 0 var(--r-base) var(--r-base) 0;
+    color: var(--c-text-2);
+    font-size: 14px;
+  }
+  .basic-only.summary strong { color: var(--c-text); }
+  body.mode-pro .pro-inline { display: inline; }
+  body.mode-all .pro-inline { display: inline !important; }
+  .pro-inline { color: var(--c-text-3); font-size: 12px; margin-left: 6px; }
+
+  /* 顶部 5-zone nav */
+  .top-bar {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; gap: 16px;
+    padding: 0 24px;
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04);
+    flex-wrap: wrap;
+  }
+  .top-bar__brand {
+    padding: 14px 0; margin-right: 12px;
+    font-size: 13px; font-weight: 600;
+    color: var(--c-text); text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+  .top-bar__brand small { color: var(--c-text-3); font-weight: 500; margin-left: 6px; }
+  .top-bar__nav { display: flex; align-items: stretch; gap: 4px; flex-wrap: wrap; }
+  .top-bar__nav-link {
+    padding: 14px 14px 12px; font-size: 13px;
+    color: var(--c-text-2); text-decoration: none;
+    font-weight: 500; line-height: 1.4;
+    white-space: nowrap; transition: color 150ms;
+  }
+  .top-bar__nav-link:hover { color: var(--c-text); }
+  .top-bar__nav-link.is-current { color: var(--c-text); font-weight: 600; }
+  .top-bar__spacer { flex: 1; }
+
+  /* ========== Zone-aware sidebar(仅 bg=product-architecture 渲染;13 设计部门导览) ========== */
+  .layout.has-sidebar {
+    max-width: 1200px;
+    margin: 24px auto;
+    padding: 0 24px 40px;
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  .layout.has-sidebar .doc {
+    margin: 0;
+    max-width: none;
+    padding: 48px 56px;
+  }
+  .sidebar {
+    position: sticky; top: 64px;
+    align-self: start;
+    max-height: calc(100vh - 88px);
+    overflow-y: auto;
+    background: var(--c-bg);
+    padding: 20px 12px;
+    border-radius: var(--r-xl);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+  }
+  .sidebar__zone-tag {
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--c-text-3);
+    padding: 6px 12px 12px;
+    border-bottom: 1px solid var(--c-line);
+    margin-bottom: 12px;
+  }
+  .sidebar__group { margin-bottom: 14px; }
+  .sidebar__link {
+    display: block; padding: 7px 12px;
+    font-size: 13px; color: var(--c-text-2);
+    text-decoration: none; border-radius: var(--r-base);
+    font-weight: 500; line-height: 1.5;
+    transition: background 150ms, color 150ms;
+    border-bottom: none;
+  }
+  .sidebar__link:hover { background: rgba(0, 0, 0, 0.04); color: var(--c-text); }
+  .sidebar__link.is-current { background: var(--c-text); color: var(--c-bg); }
+  .sidebar__link.is-current:hover { background: var(--c-text); }
+  .sidebar__link.is-placeholder { color: var(--c-text-3); cursor: default; font-style: italic; }
+  .sidebar__link.is-placeholder:hover { background: transparent; color: var(--c-text-3); }
+  @media (max-width: 960px) {
+    .layout.has-sidebar {
+      grid-template-columns: 1fr;
+      gap: 16px;
+      padding: 0 12px 32px;
+    }
+    .sidebar { position: static; max-height: none; }
+    .layout.has-sidebar .doc { padding: 32px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 顶部 5 大 Zone nav -->
+<div class="top-bar">
+  <a href="../../../../docs/jd-design-wiki-knowledge-tree.html" class="top-bar__brand">JD Design Wiki <small>· V16</small></a>
+  <nav class="top-bar__nav" aria-label="5 大分区导航">
+    <a href="../../../../knowledge/spec-page.html" class="top-bar__nav-link ">📚 Design 知识</a>
+    <a href="../../../../foundations/spec-page.html" class="top-bar__nav-link ">🎨 Design 基础</a>
+    <a href="../../../../ai-mechanism/spec-page.html" class="top-bar__nav-link ">🤖 AI 机制</a>
+    <a href="../../../../product-architecture/spec-page.html" class="top-bar__nav-link is-current">🏗 产品架构</a>
+    <a href="../../../../horizontal/spec-page.html" class="top-bar__nav-link ">🚀 横向专项</a>
+  </nav>
+  <span class="top-bar__spacer"></span>
+</div>
+
+<!-- Zone-aware sidebar(skill v2.1):bg=product-architecture 渲染 13 部门导览;当前部门 brand-and-marketing 加 is-current -->
+<div class="layout has-sidebar">
+<aside class="sidebar" aria-label="🏗 组织架构 - 13 部门导览">
+  <div class="sidebar__zone-tag">ZONE 04 · 🏗 组织架构</div>
+
+  <div class="sidebar__group">
+    <a class="sidebar__link" href="../../../../product-architecture/spec-page.html">页面说明</a>
+  </div>
+
+  <div class="sidebar__group">
+    <span class="sidebar__link is-placeholder" title="该设计部门待录入">搜推与基础产品设计部</span>
+    <span class="sidebar__link is-placeholder" title="该设计部门待录入">黄流导购设计部</span>
+    <span class="sidebar__link is-placeholder" title="该设计部门待录入">平台交易设计部</span>
+    <span class="sidebar__link is-placeholder" title="该设计部门待录入">AI 核心产品设计部</span>
+    <a class="sidebar__link" href="../../../../product-architecture/comprehensive-business/spec-page.html">综合业务设计部</a>
+    <span class="sidebar__link is-placeholder" title="该设计部门待录入">PLUS 与新品频道设计部</span>
+    <span class="sidebar__link is-placeholder" title="该设计部门待录入">低价频道设计部</span>
+    <span class="sidebar__link is-placeholder" title="该设计部门待录入">本地生活服务设计部</span>
+    <a class="sidebar__link is-current" href="../../../../product-architecture/brand-and-marketing/spec-page.html">品牌与营销设计部</a>
+    <span class="sidebar__link is-placeholder" title="该设计部门待录入">平台产品设计部</span>
+    <span class="sidebar__link is-placeholder" title="该设计部门待录入">商家产品设计部</span>
+    <span class="sidebar__link is-placeholder" title="该设计部门待录入">营销与数据设计部</span>
+    <span class="sidebar__link is-placeholder" title="该设计部门待录入">用户研究部</span>
+  </div>
+</aside>
+
+<div class="doc">
+
+<div class="title-row">
+  <h1>品牌与营销设计部 · 字体规范 · Brand &amp; Marketing · Typography Guideline</h1>
+  <div class="view-tabs" role="tablist" aria-label="视图切换">
+    <button class="view-tab is-active" role="tab" data-view="basic" aria-selected="true">常规版</button>
+    <button class="view-tab" role="tab" data-view="pro" aria-selected="false">专业版</button>
+  </div>
+</div>
+<div class="meta">
+  归属:产品架构 / 品牌与营销设计部 / Campaign-System · 业务线 GUIDELINE 跨 V15 / V16 生效<br>
+  样式来源:Relay V16.0 GUIDELINE 节点 <code>6:18</code> · Token 版本:<code>tokens.json V16</code><br>
+  关联 Foundation:<code>color_title</code> · <code>color_text</code> · <code>color_text_help</code>(字色,见 §3 设计属性 色彩 token swatch)
+</div>
+
+<div class="toc">
+  <h3>目录</h3>
+  <ol>
+    <li><a href="#sec-1-definition">组件定义</a></li>
+    <li><a href="#sec-2-behavior">行为准则</a></li>
+    <li><a href="#sec-3-attributes">设计属性</a></li>
+    <li><a href="#sec-4-scenarios">应用场景</a></li>
+  </ol>
+</div>
+
+<div class="basic-only summary" style="background:#fff5e6;border-left-color:#f59f00;">
+  <p><strong>这页文档怎么读?</strong></p>
+  <ul>
+    <li><strong>第一次看</strong> — 当前是常规版,按 4 要素读,重点关注 §1 一句话理解、§3 的字阶 ladder + 价格 demo + 倒计时 chip。</li>
+    <li><strong>已经熟悉</strong> — 切到专业版,展开字号 PX 数值表 / 字重映射 / 行高算式 / 色彩 token 名 / API 速查。</li>
+    <li><strong>想看原稿</strong> — §3 末尾有 Relay 1960×10265 缩略图,点图新 tab 看;高清原图回 Relay。</li>
+  </ul>
+</div>
+
+<!-- =========================== §1 组件定义 =========================== -->
+<h2 id="sec-1-definition"><span class="num">1</span>组件定义</h2>
+
+<p>品牌与营销设计部「大促 / Campaign-System」场景下的字体使用规范:把字体分为<strong>系统实现</strong>与<strong>视觉切图配置</strong>两类,定义 <strong>4 个字族</strong>(PingFang SC / 方正兰亭黑简体 / 京东朗正体 / 京东正黑 V2.3)在大促场景的字阶梯度、字重选择、价格符号缩放与行高换算规则。</p>
+
+<div class="basic-only summary">
+  <p><strong>一句话理解</strong>:大促会场里看到的所有字,先回答两个问题 — <strong>是前端实时渲染的、还是设计师切成图的?</strong> 这决定用 PingFang SC(系统) 还是方正兰亭黑(切图)。<strong>是文字还是数字?</strong> 数字(价格、倒计时)永远用京东正黑 V2.3,不用 PingFang SC。</p>
+  <p><strong>它解决什么</strong>:让会场字体在不同活动、不同模块、不同端(iOS / Android / HarmonyOS / Web)看上去是一套规则、可记忆、可复用。</p>
+  <p><strong>为什么有一套规范</strong>:大促节奏快、SKU 多、字号多,如果各自挑字号字重,价格栏会一会儿 60PX 一会儿 48PX,看不出哪个是优惠价。规范给一组梯度让大家挑、不让大家造。</p>
+</div>
+
+<div class="pro-only">
+  <p><strong>边界</strong>:本规范定义"字"如何呈现 — 字族 / 字阶 / 字重 / 行高 / 价格缩放。不定义"色彩"的语义角色(色彩走 V16 foundations/tokens),不定义"组件容器"(走 foundations/components-base/* 各组件规范),不定义"信息层级排版"(走品牌营销线信息架构规范)。</p>
+</div>
+
+<!-- =========================== §2 行为准则 =========================== -->
+<h2 id="sec-2-behavior"><span class="num">2</span>行为准则</h2>
+
+<div class="basic-only summary">
+  <p><strong>4 条核心约束</strong>(任何大促走查都会查这 4 条):</p>
+  <ol>
+    <li><strong>价格符号小一点</strong> ¥ 与角分按整数价格 0.75 倍缩放,最小 30PX</li>
+    <li><strong>同一列表价格要一致</strong> 同语义价格(主价 / 划线价)的字号字重必须统一</li>
+    <li><strong>倒计时数字要等宽</strong> 防止 1 跳到 0 整个版面跟着晃</li>
+    <li><strong>字阶不够用时按 3PX 阶梯调</strong> 不要随手填 41 / 43 / 47 这种非梯度值</li>
+  </ol>
+</div>
+
+<ol>
+  <li><strong>价格符号缩放</strong>:¥ 羊角符号、角分统一按整数价格的 <strong>0.75 倍</strong>比例缩放<span class="pro-only pro-inline"> · 最低不小于 <code>30PX</code></span>。</li>
+  <li><strong>价格一致性</strong>:同一列表结构中,相同语义的价格样式必须保持统一<span class="pro-only pro-inline"> — 字号 / 字重 / 颜色 / 间距 4 维全锁</span>。</li>
+  <li><strong>倒计时等宽</strong>:数字字体在倒计时场景需调整为等宽<span class="pro-only pro-inline"> · CSS <code>font-variant-numeric: tabular-nums</code> / 字体侧 <code>fnum</code> feature</span>,确保时间变化时版面稳定。</li>
+  <li><strong>字号弹性 ±3PX</strong>:如列举字阶不可满足诉求,以 <strong>3PX 阶梯</strong>调整,关注字段内显示字数<span class="pro-only pro-inline"> · 章节 02 字体属性表头说明</span>。</li>
+  <li><strong>字族判定边界</strong>:文本前端渲染 → PingFang SC;文本切图交付 → 方正兰亭黑简体;数字金额(价格 / 倒计时)→ 京东正黑 V2.3;强化品牌心智 → 京东朗正体<span class="pro-only pro-inline"> · ai-schema.yaml <code>families[]</code> 5 项枚举</span>。</li>
+  <li><strong>密度自适应</strong>:空间充足或信息密度低时,建议使用较大字号(广告资源、入口等);空间受限或信息密度较高时,使用次级字号(商品卡片、标签等)。</li>
+</ol>
+
+<blockquote class="warn">本节 Donts(反向边界)由 ai-schema.yaml <code>donts:</code> 段供给,当前为 TBD。详细禁止条目见 §4 应用场景 ❌ 段。</blockquote>
+
+<!-- =========================== §3 设计属性 =========================== -->
+<h2 id="sec-3-attributes"><span class="num">3</span>设计属性</h2>
+
+<p>字体规范的设计属性由 <strong>4 个轴</strong>正交组成:<strong>字族</strong> × <strong>字阶</strong> × <strong>字重</strong> × <strong>应用场景</strong>。本节合并旧 §3 类型 + §4 结构 + §5 布局,按 4 字族 + 字阶 ladder + 价格 demo + 倒计时 chip + 行高对照 + 色彩 token swatch 6 个子段呈现。</p>
+
+<div class="basic-only summary">
+  <p><strong>怎么选字族?</strong></p>
+  <ol>
+    <li>这段内容是数字(价格 / 倒计时 / 利益点数字)吗?
+      <ul>
+        <li>是 → <strong>京东正黑 V2.3</strong>(5 阶价格梯度 + 倒计时等宽)</li>
+        <li>否 → 进入下一题</li>
+      </ul>
+    </li>
+    <li>这段文本是切成图片交付的(楼层标题切图 / 广告切图 / 活动头图)吗?
+      <ul>
+        <li>是 → <strong>方正兰亭黑简体</strong></li>
+        <li>否 → 进入下一题</li>
+      </ul>
+    </li>
+    <li>这段文本要强化京东品牌心智(logo / 品牌识别 + 文字密集)吗?
+      <ul>
+        <li>是 → <strong>京东朗正体 1.0 / 2.0</strong></li>
+        <li>否 → <strong>PingFang SC</strong>(10 阶字阶梯度)</li>
+      </ul>
+    </li>
+  </ol>
+</div>
+
+<h3>3.1 字族 × 用途</h3>
+<div class="family-grid">
+  <div class="family-card">
+    <div class="family-card__name">PingFang SC</div>
+    <span class="family-card__role">系统字体实现</span>
+    <div class="family-card__desc">前端渲染的文本内容。iOS 示例,实际开发用系统默认字体还原。<br><span class="pro-only pro-inline">10 阶字阶梯度 27 → 54</span></div>
+  </div>
+  <div class="family-card">
+    <div class="family-card__name">方正兰亭黑简体</div>
+    <span class="family-card__role">视觉切图配置</span>
+    <div class="family-card__desc">以图片形式交付的文本内容。特殊艺术字体除外,统一推荐。</div>
+  </div>
+  <div class="family-card">
+    <div class="family-card__name">京东朗正体 1.0 / 2.0</div>
+    <span class="family-card__role">品牌字体</span>
+    <div class="family-card__desc">品牌 logo / 品牌识别露出 / 文字密集 + 品牌露出。需强化京东品牌心智时使用。</div>
+  </div>
+  <div class="family-card">
+    <div class="family-card__name">京东正黑 V2.3</div>
+    <span class="family-card__role">数字字体</span>
+    <div class="family-card__desc">价格 / 倒计时 / 数字金额。与中文、西文同属一段完整表述时,使用相同字体。<br><span class="pro-only pro-inline">价格 5 阶 + 倒计时 2 类</span></div>
+  </div>
+</div>
+
+<h3>3.2 PingFang SC 字阶梯度(10 阶 ladder)</h3>
+
+<p>下方是 10 阶字阶的实际渲染对照,每行右侧标注字号 / 行高 / 默认字重<span class="pro-only pro-inline"> · 字号梯度按 3PX 步进,§2 行为准则 4 即对应该弹性步长</span>。</p>
+
+<div class="size-ladder">
+  <div class="size-ladder__row"><div class="size-ladder__sample" style="font-size:54px; font-weight:600;">京东营销设计 54PX</div><div class="size-ladder__meta">54 / lh 54 · Semibold 500</div></div>
+  <div class="size-ladder__row"><div class="size-ladder__sample" style="font-size:51px; font-weight:600;">京东营销设计 51PX</div><div class="size-ladder__meta">51 / lh 51 · Semibold 500</div></div>
+  <div class="size-ladder__row"><div class="size-ladder__sample" style="font-size:48px; font-weight:600;">京东营销设计 48PX</div><div class="size-ladder__meta">48 / lh 48 · Semibold 500</div></div>
+  <div class="size-ladder__row"><div class="size-ladder__sample" style="font-size:45px; font-weight:600;">京东营销设计 45PX</div><div class="size-ladder__meta">45 / lh 45 · Semibold 500</div></div>
+  <div class="size-ladder__row"><div class="size-ladder__sample" style="font-size:42px; font-weight:600;">京东营销设计 42PX</div><div class="size-ladder__meta">42 / lh 42 · Semibold 500</div></div>
+  <div class="size-ladder__row"><div class="size-ladder__sample" style="font-size:39px; font-weight:600;">京东营销设计 39PX</div><div class="size-ladder__meta">39 / lh 39 · Semibold 500</div></div>
+  <div class="size-ladder__row"><div class="size-ladder__sample" style="font-size:36px; font-weight:400;">京东营销设计 36PX</div><div class="size-ladder__meta">36 / lh 36 · Regular 400</div></div>
+  <div class="size-ladder__row"><div class="size-ladder__sample" style="font-size:33px; font-weight:400;">京东营销设计 33PX</div><div class="size-ladder__meta">33 / lh 33 · Regular 400</div></div>
+  <div class="size-ladder__row"><div class="size-ladder__sample" style="font-size:30px; font-weight:400;">京东营销设计 30PX</div><div class="size-ladder__meta">30 / lh 30 · Regular 400</div></div>
+  <div class="size-ladder__row"><div class="size-ladder__sample" style="font-size:27px; font-weight:400;">京东营销设计 27PX</div><div class="size-ladder__meta">27 / lh 27 · Regular 400</div></div>
+</div>
+
+<div class="pro-only">
+  <h4>3.2.1 PingFang SC 字阶 × 字重详细表</h4>
+  <blockquote class="warn">⚠️ Relay 原稿同时存在 <code>Semibold/500</code> 与 <code>Medium/500</code> 标注 — 「默认字重」列 Semibold 标 500,「可选字重」列 Medium 也标 500。本表如实复刻不修。</blockquote>
+  <table>
+    <thead>
+      <tr><th>字号 @3x</th><th>行高 / 行间距</th><th>默认字重</th><th>可选字重</th><th>应用场景</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>54</td><td>54 / 24</td><td>Semibold 500</td><td>Medium 500 / Regular 400</td><td>页面标题 — 导航 / 弹层</td></tr>
+      <tr><td>51</td><td>51 / 21</td><td>Semibold 500</td><td>Medium 500 / Regular 400</td><td>页面标题 — 次级</td></tr>
+      <tr><td>48</td><td>48 / 21</td><td>Semibold 500</td><td>Medium 500 / Regular 400</td><td>模块标题 — 楼层 / 卡片</td></tr>
+      <tr><td>45</td><td>45 / 18</td><td>Semibold 500</td><td>Medium 500 / Regular 400</td><td>模块标题 — 次级</td></tr>
+      <tr><td>42</td><td>42 / 18</td><td>Semibold 500</td><td>Medium 500 / Regular 400</td><td>主要内容 — 会场名称 / 商品标题 / 多 tab 导航</td></tr>
+      <tr><td>39</td><td>39 / 15</td><td>Semibold 500</td><td>Medium 500 / Regular 400</td><td>主要内容 — 次级</td></tr>
+      <tr><td>36</td><td>36 / 15</td><td>Regular 400</td><td>Medium 500(强调)</td><td>辅助内容 — 广告资源利益点 / 商品保障 / 描述</td></tr>
+      <tr><td>33</td><td>33 / 11</td><td>Regular 400</td><td>Medium 500(强调)</td><td>辅助内容 — 次级</td></tr>
+      <tr><td>30</td><td>30 / 10</td><td>Regular 400</td><td>Medium 500(强调)</td><td>标签与细节 — 状态信息 / 空间受限</td></tr>
+      <tr><td>27</td><td>27 / 9</td><td>Regular 400</td><td>Medium 500(强调)</td><td>标签与细节 — 次级</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>3.3 京东正黑 V2.3 价格梯度(5 档 demo)</h3>
+
+<p>京东正黑 V2.3 整数 60PX,¥ 与角分按 <strong>0.75 倍</strong> = 45PX 渲染。下方 5 档对应 §2 行为准则 1。</p>
+
+<div class="price-demo">
+  <div class="price-demo__row">
+    <div class="price-demo__sample" style="font-size:69px;"><span class="symbol">¥</span>618<span class="frac">.00</span></div>
+    <div class="price-demo__meta">69 / 66 · Bold · 权益优惠</div>
+  </div>
+  <div class="price-demo__row">
+    <div class="price-demo__sample" style="font-size:60px;"><span class="symbol">¥</span>618<span class="frac">.00</span></div>
+    <div class="price-demo__meta">60 / 54 · Bold · 主价格</div>
+  </div>
+  <div class="price-demo__row">
+    <div class="price-demo__sample" style="font-size:48px;"><span class="symbol">¥</span>618<span class="frac">.00</span></div>
+    <div class="price-demo__meta">48 / 45 · Bold · 主价格 次级</div>
+  </div>
+  <div class="price-demo__row">
+    <div class="price-demo__sample" style="font-size:42px;"><span class="symbol">¥</span>618</div>
+    <div class="price-demo__meta">42 · Bold · 主价格 高密度</div>
+  </div>
+  <div class="price-demo__row aux">
+    <div class="price-demo__sample" style="font-size:36px;"><span class="symbol">¥</span>618</div>
+    <div class="price-demo__meta">36 / 33 · Regular · 辅助价格(划线价)</div>
+  </div>
+</div>
+
+<div class="pro-only">
+  <h4>3.3.1 价格字阶详细表</h4>
+  <table>
+    <thead>
+      <tr><th>整数 / 角分</th><th>字重</th><th>语义</th><th>应用场景</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>69 / 66</td><td>Bold 700</td><td>权益优惠 — 视觉重点</td><td>优惠券券面 / 活动主价格 / 营销利益点</td></tr>
+      <tr><td>60 / 54</td><td>Bold 700</td><td>主价格</td><td>商品现价 / 优惠券券面</td></tr>
+      <tr><td>48 / 45</td><td>Bold 700</td><td>主价格 — 次级</td><td>商品现价 / 优惠券券面</td></tr>
+      <tr><td>42</td><td>Bold 700</td><td>主价格(高密度)</td><td>入口模块商卡 — 空间受限 / 信息密度较高</td></tr>
+      <tr><td>36 / 33</td><td>Regular 400</td><td>辅助价格(单行卡片密度 ≥3)</td><td>商品原价 / 划线价 / 市场价</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>3.4 倒计时演示 chip</h3>
+
+<p>倒计时数字必须等宽,0-9 占同宽,变化时不抖。下方 chip 使用 <code>font-variant-numeric: tabular-nums</code> 模拟等宽行为。</p>
+
+<div class="countdown-demo">
+  <div class="countdown-demo__chip">
+    <div class="countdown-demo__digits">24:59:59</div>
+    <div class="countdown-demo__label">hour : minute : second</div>
+  </div>
+  <div class="countdown-demo__chip">
+    <div class="countdown-demo__digits">59:59</div>
+    <div class="countdown-demo__label">minute : second</div>
+  </div>
+</div>
+
+<h3>3.5 行高对照(42PX 实例)</h3>
+
+<div class="basic-only summary">
+  <p><strong>行高怎么算?</strong> 一行字 → 行高 = 字号(贴脸排);两行以上 → 行高 = 字号 × 1.5(松一点),如果算出来是奇数(42×1.5 = 63)就 −3 收成偶数(60 不取,实际取 62 — 见下方 Relay 原稿标注)。</p>
+</div>
+
+<ul>
+  <li><strong>单行文本</strong>:推荐使用字体行高<span class="pro-only pro-inline"> · <code>line_height = font_size</code></span></li>
+  <li><strong>多行文本</strong>:推荐使用 字体 × 1.5 倍行高,<strong>遇奇数 −3</strong><span class="pro-only pro-inline"> · <code>line_height = font_size × 1.5, odd_adjustment: -3</code></span></li>
+</ul>
+
+<div class="line-height-demo">
+  <div class="line-height-demo__cell">
+    <h4>单行示例</h4>
+    <div class="line-height-demo__sample line-height-demo__sample--single">大促主价格 ¥618.00</div>
+    <div class="line-height-demo__meta">字号 42PX · 行高 42PX · 字号 = 行高<span class="pro-only pro-inline"> · single_line 公式</span></div>
+  </div>
+  <div class="line-height-demo__cell">
+    <h4>多行示例(2 行)</h4>
+    <div class="line-height-demo__sample line-height-demo__sample--multi">京东大促 618 主会场,<br>立享百亿补贴叠加优惠</div>
+    <div class="line-height-demo__meta">字号 42PX · 行高 62PX · 总高 104PX(Relay 原稿标注)<span class="pro-only pro-inline"> · 不在本规范层做算式推导,具体场景以 Relay 原稿为准</span></div>
+  </div>
+</div>
+
+<blockquote>注:以上为行高在<strong>通天塔</strong>场景的换算。其他场景按"单行 = 字号、多行 = 字号 × 1.5、遇奇数 −3"原则换算。算式归属见 <code>ai-schema.yaml line_height_rules</code>。</blockquote>
+
+<h3>3.6 字色 token swatch</h3>
+
+<p>大促字体应用 3 档字色,标题、正文、辅助文字逐级减弱;反白用于深底场景。</p>
+
+<div class="color-swatch-grid">
+  <div class="color-swatch">
+    <div class="color-swatch__chip" style="background:#171a26;"></div>
+    <div class="color-swatch__meta">
+      <div class="color-swatch__name">标题色 / gray_10</div>
+      <div class="color-swatch__hex">#171a26 · <code>color_title</code></div>
+    </div>
+  </div>
+  <div class="color-swatch">
+    <div class="color-swatch__chip" style="background:#3d414d;"></div>
+    <div class="color-swatch__meta">
+      <div class="color-swatch__name">正文色 / gray_9</div>
+      <div class="color-swatch__hex">#3d414d · <code>color_text</code></div>
+    </div>
+  </div>
+  <div class="color-swatch">
+    <div class="color-swatch__chip" style="background:#828794;"></div>
+    <div class="color-swatch__meta">
+      <div class="color-swatch__name">辅助色 / gray_5</div>
+      <div class="color-swatch__hex">#828794 · <code>color_text_help</code></div>
+    </div>
+  </div>
+  <div class="color-swatch">
+    <div class="color-swatch__chip" style="background:#ffffff; border:1px solid var(--c-line);"></div>
+    <div class="color-swatch__meta">
+      <div class="color-swatch__name">反白字 / gray_1</div>
+      <div class="color-swatch__hex">#ffffff · 深底场景</div>
+    </div>
+  </div>
+</div>
+
+<div class="pro-only">
+  <h4>3.6.1 字号弹性步长</h4>
+  <p>列举字阶不可满足诉求时,以 <strong>3PX 阶梯</strong>调整(不允许填 41 / 43 / 47 这种非梯度值)。</p>
+  <pre><code>// 字号步进示意
+27 → 30 → 33 → 36 → 39 → 42 → 45 → 48 → 51 → 54   // PingFang SC 10 阶
+        ↑    ↑    ↑    ↑    ↑    ↑    ↑    ↑    ↑
+       +3   +3   +3   +3   +3   +3   +3   +3   +3   // step = 3PX</code></pre>
+</div>
+
+<!-- =========================== §4 应用场景 =========================== -->
+<h2 id="sec-4-scenarios"><span class="num">4</span>应用场景</h2>
+
+<p>下表列出大促场景下 <strong>4 字族 + 14 类应用标签</strong>的典型用法,直接对应 <code>ai-schema.yaml</code> <code>usage_tags</code> 索引<span class="pro-only pro-inline"> · 字段 ID 见专业版列</span>。</p>
+
+<h3>4.1 ✅ 应用判定(7 条)</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>字族</th>
+      <th>应用场景</th>
+      <th>示例文案 / 数值</th>
+      <th>典型字号 / 字重</th>
+      <th class="pro-only">usage_tag</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>PingFang SC</td><td>页面标题(导航 / 弹层)</td><td>"618 主会场" / "百亿补贴"</td><td>54 / 51 · Semibold 500</td><td class="pro-only"><code>page_title_primary</code></td></tr>
+    <tr><td>PingFang SC</td><td>模块标题(楼层 / 卡片)</td><td>"今日必抢" / "限时秒杀"</td><td>48 / 45 · Semibold 500</td><td class="pro-only"><code>module_title_primary</code></td></tr>
+    <tr><td>PingFang SC</td><td>主要内容(会场名称 / 商品标题 / 多 tab)</td><td>"Apple iPhone 15 Pro Max 256G 钛原色"</td><td>42 / 39 · Semibold 500</td><td class="pro-only"><code>main_content_primary</code></td></tr>
+    <tr><td>PingFang SC</td><td>辅助内容(广告利益点 / 商品保障 / 描述)</td><td>"立减 ¥100" / "京东物流送货"</td><td>36 / 33 · Regular 400</td><td class="pro-only"><code>aux_content_primary</code></td></tr>
+    <tr><td>PingFang SC</td><td>标签与细节(状态信息 / 空间受限)</td><td>"已售罄" / "新品" 角标</td><td>30 / 27 · Regular 400</td><td class="pro-only"><code>label_detail_primary</code></td></tr>
+    <tr><td>京东正黑 V2.3</td><td>权益优惠 — 视觉重点</td><td>"¥618.00"(券面 / 利益点)</td><td>69 / 66 · Bold 700</td><td class="pro-only"><code>benefit_promo</code></td></tr>
+    <tr><td>京东正黑 V2.3</td><td>主价格 — 购买决策核心</td><td>"¥618.00"(商品现价)</td><td>60 / 54 · Bold 700</td><td class="pro-only"><code>main_price</code></td></tr>
+    <tr><td>京东正黑 V2.3</td><td>主价格(高密度)— 入口模块商卡</td><td>"¥618"(列表卡)</td><td>42 · Bold 700</td><td class="pro-only"><code>main_price_dense</code></td></tr>
+    <tr><td>京东正黑 V2.3</td><td>辅助价格 — 划线价 / 市场价</td><td>"¥988"(原价划线)</td><td>36 / 33 · Regular 400</td><td class="pro-only"><code>aux_price</code></td></tr>
+    <tr><td>京东正黑 V2.3</td><td>倒计时 时分秒 / 分秒</td><td>"24:59:59" / "59:59"</td><td>等宽数字</td><td class="pro-only"><code>countdown_*</code></td></tr>
+    <tr><td>京东朗正体 1.0</td><td>品牌 logo 设计</td><td>例:京东 logo</td><td>视场景</td><td class="pro-only"><code>brand_logo</code></td></tr>
+    <tr><td>京东朗正 2.0</td><td>品牌识别露出 + 文字密集</td><td>品牌区头部 / 品牌密集字段</td><td>视场景</td><td class="pro-only"><code>brand_dense_text</code></td></tr>
+    <tr><td>方正兰亭黑简体</td><td>切图文字</td><td>楼层标题切图 / 广告切图 / 头图</td><td>切图配置 — 灵活</td><td class="pro-only"><code>cutout_text</code></td></tr>
+  </tbody>
+</table>
+
+<h3>4.2 ❌ Donts(反向边界)</h3>
+
+<blockquote class="warn">
+  <p><strong>⚠️ TBD</strong>:Relay 原稿 <code>dont_rule</code> bucket 未命中,设计师待补。</p>
+  <p><strong>失效原因</strong>:Relay 节点 <code>6:18</code> 内 100+ 文本 node 的 <code>name</code> 字段全叫「推流地址」(历史草稿残留),<code>text-pattern-rules.md</code> 5 类 bucket 启发式失效,classifier 无法从 ✅ 段反推 ❌ 段。本 spec-page 不编造反例,等品牌营销线设计师手填 4-5 条核心 Donts 后回填本节。</p>
+  <p><strong>候选方向(behaviors.md TODO 段)</strong>:</p>
+  <ol>
+    <li>价格场景禁用 PingFang SC,必须用京东正黑 V2.3</li>
+    <li>系统字体场景禁用方正兰亭黑(只用于切图)</li>
+    <li>同一列表结构相同语义的价格不可使用不同字号 / 字重</li>
+    <li>倒计时禁用比例字体,必须用等宽</li>
+    <li>切图字体禁用艺术字体(特殊艺术字体除外的边界)</li>
+  </ol>
+</blockquote>
+
+<div class="basic-only summary">
+  <p><strong>现状</strong>:这一节"反面 Donts"还没由品牌营销设计师正式给出,等设计师补完会更新。如果你正在做大促走查,可以参考 §2 行为准则的 4 条核心约束作为反推。</p>
+</div>
+
+<h3>4.3 多端适配</h3>
+
+<table>
+  <thead>
+    <tr><th>端</th><th>字族映射</th><th>备注</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>iOS</td><td>PingFang SC(系统默认)</td><td>—</td></tr>
+    <tr><td>Android</td><td>系统默认中文字体(各厂商自有)</td><td>字号 / 字重 / 行高规则一致,字族跟随系统</td></tr>
+    <tr><td>HarmonyOS</td><td>HarmonyOS Sans(系统默认)</td><td>—</td></tr>
+    <tr><td>Web</td><td>PingFang SC fallback → 系统默认无衬线</td><td>—</td></tr>
+    <tr><td>切图</td><td>方正兰亭黑简体</td><td>图片资源不受系统字体影响</td></tr>
+    <tr><td>品牌字体</td><td>京东朗正体 / 京东正黑 V2.3</td><td>通过京东版权中心 <a href="https://sucai.jd.com/font/" target="_blank" rel="noopener">sucai.jd.com/font/</a> 统一发放</td></tr>
+  </tbody>
+</table>
+
+<hr>
+
+<h3>API 速查</h3>
+<div class="pro-only">
+  <pre><code># ai-schema.yaml 核心字段速查
+
+# 字族(4 类 + 1 子字族变体)
+families[]:
+  - pingfang_sc         # 系统字体实现 / 前端渲染
+  - fzlt_hei            # 视觉切图配置
+  - jd_langzheng_1_0    # 品牌字体 — logo
+  - jd_langzheng_2_0    # 品牌字体 — 密集文字
+  - jd_zhenghei_v23     # 数字字体 — 价格 / 倒计时
+
+# 字阶梯度
+sizes_pingfang_sc:            # 10 阶 27 → 54  step = 3
+sizes_jd_zhenghei_price:      # 5 阶 36 → 69
+sizes_jd_zhenghei_countdown:  # 2 类 H:M:S / M:S(等宽)
+
+# 价格符号缩放
+price_symbol_scaling:
+  scale_factor: 0.75
+  min_size_px: 30
+  consistency_rule: 同一列表结构中相同语义价格样式统一
+  density_rule: 空间充足用大字号 / 空间受限用次级
+
+# 行高规则
+line_height_rules:
+  single_line: font_size
+  multi_line:  font_size × 1.5, odd −3
+  scope: 通天塔场景
+
+# 字号弹性
+size_step_adjustment:
+  step_px: 3</code></pre>
+</div>
+<div class="basic-only summary">
+  <p><strong>完整规范见专业版</strong>:切到上方「专业版」可看 <code>ai-schema.yaml</code> 字段速查(字族枚举 / 字阶 / 价格缩放 / 行高公式 / 字号步长)。</p>
+</div>
+
+<h3>引用</h3>
+<ul>
+  <li>Relay 原稿:<a href="https://relay.jd.com/file/design?id=2059875217240489986&page_id=0:2&node_id=6:18" target="_blank" rel="noopener">节点 <code>6:18</code></a> · 1960×10265 · 3 大章节</li>
+  <li>京东版权中心(字体发放):<a href="https://sucai.jd.com/font/" target="_blank" rel="noopener">sucai.jd.com/font/</a></li>
+  <li>京东品牌档案(朗正体使用):<a href="https://brand.jd.com" target="_blank" rel="noopener">brand.jd.com</a></li>
+  <li>Bundle 同目录:<a href="./design.md">design.md</a> · <a href="./spec.md">spec.md</a> · <a href="./variants.md">variants.md</a> · <a href="./behaviors.md">behaviors.md</a> · <a href="./ai-schema.yaml">ai-schema.yaml</a> · <a href="./CHANGELOG.md">CHANGELOG.md</a></li>
+  <li>V15 sibling:<a href="../../../../../jd-design-system-md/product-architecture/brand-and-marketing/campaign-system/typography/design.md">业务线 GUIDELINE 同步录入</a></li>
+</ul>
+
+<div style="margin-top:60px; padding-top:20px; border-top:1px solid var(--c-line); color:var(--c-text-3); font-size:12px; text-align:center;">
+  JD APP V16.0 Design System · 品牌与营销设计部 · 字体规范 · 生成于 2026-05-29 · 样式 = Relay 节点 <code>6:18</code> · 4 要素模板 v2.1(zone-aware sidebar)
+</div>
+
+</div><!-- /.doc -->
+</div><!-- /.layout.has-sidebar -->
+
+<!-- 视图切换 JS -->
+<script>
+(function () {
+  var STORAGE_KEY = 'spec-page-view-mode';
+  var body = document.body;
+  var tabs = document.querySelectorAll('.view-tab');
+  function setMode(mode) {
+    body.classList.remove('mode-basic', 'mode-pro');
+    body.classList.add('mode-' + mode);
+    tabs.forEach(function (t) {
+      var on = t.dataset.view === mode;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    try { localStorage.setItem(STORAGE_KEY, mode); } catch (e) {}
+  }
+  var initial = 'basic';
+  try {
+    var saved = localStorage.getItem(STORAGE_KEY);
+    if (saved === 'pro' || saved === 'basic') initial = saved;
+  } catch (e) {}
+  setMode(initial);
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { setMode(t.dataset.view); });
+  });
+
+  // 点图新 tab 看原图
+  document.querySelectorAll('.stage--image img').forEach(function (img) {
+    img.addEventListener('click', function () {
+      window.open(img.src, '_blank', 'noopener');
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
